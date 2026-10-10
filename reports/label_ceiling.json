@@ -1,0 +1,107 @@
+{
+  "purpose": "분석 전용 — 생성식으로 계산한 참 확률 p*(오라클)과 RF 비교. 모델·군집 입력에 쓰지 않음",
+  "formula": "p* = 0.8·Φ((T−0.5−μ)/30.0),  μ = 300 + income/100·3 − 50·overdue − 100·debt",
+  "derivation_checks": {
+    "threshold_T": 292.0,
+    "cut_score": 291.5,
+    "resid_mean": -0.5783389999999999,
+    "resid_std": 29.665018575483607,
+    "share_y1_below_T": 0.8038821954484605,
+    "share_y1_at_or_above_T": 0.0,
+    "oracle_mean_all": 0.1177682951526997,
+    "actual_rate_all": 0.1201
+  },
+  "test_n": 2000,
+  "auc": {
+    "rf": 0.9417589962121213,
+    "oracle": 0.9501799242424243,
+    "gap": 0.008420928030302921,
+    "gap_boot_ci95": [
+      0.004747425724158635,
+      0.012449433347115766
+    ],
+    "boot_n": 2000,
+    "rf_share_of_ceiling_above_random": 0.9812943057279289
+  },
+  "brier": {
+    "rf": 0.06087086042553697,
+    "oracle": 0.05599402710440467
+  },
+  "max_true_risk": 0.8,
+  "confusion_at_reject_threshold": {
+    "rf": {
+      "tn": 1724,
+      "fp": 36,
+      "fn": 144,
+      "tp": 96
+    },
+    "oracle": {
+      "tn": 1691,
+      "fp": 69,
+      "fn": 89,
+      "tp": 151
+    }
+  },
+  "reject_n": {
+    "rf": 132,
+    "oracle": 220
+  },
+  "errors_at_reject_threshold": {
+    "rf": 180,
+    "oracle": 158
+  },
+  "rf_threshold_matching_oracle_reject_n": 0.3909265702974536,
+  "calibration_by_oracle_bin": [
+    {
+      "bin": [
+        0,
+        0.05
+      ],
+      "n": 1396,
+      "oracle_mean": 0.004742783173853863,
+      "rf_mean": 0.03218539157264423,
+      "actual_rate": 0.007879656160458453
+    },
+    {
+      "bin": [
+        0.05,
+        0.2
+      ],
+      "n": 234,
+      "oracle_mean": 0.10873804006182118,
+      "rf_mean": 0.13507259483882167,
+      "actual_rate": 0.1111111111111111
+    },
+    {
+      "bin": [
+        0.2,
+        0.5
+      ],
+      "n": 150,
+      "oracle_mean": 0.3359084706720893,
+      "rf_mean": 0.2908899822577056,
+      "actual_rate": 0.3466666666666667
+    },
+    {
+      "bin": [
+        0.5,
+        0.7
+      ],
+      "n": 104,
+      "oracle_mean": 0.6110058686322535,
+      "rf_mean": 0.4570380015099851,
+      "actual_rate": 0.6057692307692307
+    },
+    {
+      "bin": [
+        0.7,
+        0.81
+      ],
+      "n": 116,
+      "oracle_mean": 0.7725377001344379,
+      "rf_mean": 0.601929706187681,
+      "actual_rate": 0.7586206896551724
+    }
+  ],
+  "corr_rf_oracle": 0.9684358617676327
+}

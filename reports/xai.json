@@ -155,7 +155,8 @@
         "credit_score_actual": 256.0,
         "label_threshold_q15": 292.0,
         "score_without_noise": 239.17,
-        "below_threshold": true
+        "below_threshold": true,
+        "p_star_true_risk": 0.7675596070235944
       }
     },
     "approve": {
@@ -210,7 +211,8 @@
         "credit_score_actual": 420.0,
         "label_threshold_q15": 292.0,
         "score_without_noise": 425.6,
-        "below_threshold": false
+        "below_threshold": false,
+        "p_star_true_risk": 3.128783888224552e-06
       }
     },
     "false_negative": {
@@ -265,7 +267,8 @@
         "credit_score_actual": 252.0,
         "label_threshold_q15": 292.0,
         "score_without_noise": 289.96,
-        "below_threshold": true
+        "below_threshold": true,
+        "p_star_true_risk": 0.41637603721989713
       }
     }
   },
@@ -322,7 +325,8 @@
         "credit_score_actual": 420.0,
         "label_threshold_q15": 292.0,
         "score_without_noise": 425.6,
-        "below_threshold": false
+        "below_threshold": false,
+        "p_star_true_risk": 3.128783888224552e-06
       }
     },
     "1": {
@@ -377,7 +381,8 @@
         "credit_score_actual": 379.0,
         "label_threshold_q15": 292.0,
         "score_without_noise": 393.11,
-        "below_threshold": false
+        "below_threshold": false,
+        "p_star_true_risk": 0.0002826455512127432
       }
     },
     "2": {
@@ -432,7 +437,8 @@
         "credit_score_actual": 393.0,
         "label_threshold_q15": 292.0,
         "score_without_noise": 366.39,
-        "below_threshold": false
+        "below_threshold": false,
+        "p_star_true_risk": 0.005019384872712211
       }
     },
     "3": {
@@ -487,7 +493,8 @@
         "credit_score_actual": 252.0,
         "label_threshold_q15": 292.0,
         "score_without_noise": 289.96,
-        "below_threshold": true
+        "below_threshold": true,
+        "p_star_true_risk": 0.41637603721989713
       }
     }
   },

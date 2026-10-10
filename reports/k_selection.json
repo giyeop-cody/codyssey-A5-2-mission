@@ -184,7 +184,7 @@
     "silhouette_best": 0.13750279073472216,
     "chosen_silhouette": 0.1290663833051344,
     "elbow_knee_k": 5,
-    "elbow_agrees": true,
+    "elbow_knee_within_1_of_chosen": true,
     "candidates": [
       4
     ],
