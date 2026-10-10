@@ -1,0 +1,28 @@
+{
+  "chosen_k": 4,
+  "silhouette_best_k": 2,
+  "silhouette": {
+    "2": 0.13750279073472216,
+    "3": 0.12122848477074422,
+    "4": 0.1290663833051344,
+    "5": 0.1314583913975521,
+    "6": 0.13295816510443606,
+    "7": 0.13200938342171056,
+    "8": 0.12802026104061112
+  },
+  "pca_evr_2d": 0.3460758738196659,
+  "shap_efficiency_max_err": 2.886579864025407e-15,
+  "shap_rank": [
+    "annual_income",
+    "overdue_count_6m",
+    "debt_ratio",
+    "spending_score",
+    "age",
+    "credit_card_count"
+  ],
+  "test_auc": 0.9417589962121213,
+  "a51_match": true,
+  "reject_case_p": 0.620239207233415,
+  "approve_case_p": 0.008862719519101723,
+  "grid_reproduced": true
+}

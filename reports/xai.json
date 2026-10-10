@@ -1,0 +1,810 @@
+{
+  "explainer": "shap.TreeExplainer(tree_path_dependent) on Pipeline['model'] (RF); KernelExplainer 미사용",
+  "output_space": "P(is_overdue=1) — RF predict_proba 클래스 1, φ 단위 = 확률",
+  "test_n": 2000,
+  "base_value": 0.12010312499999996,
+  "train_positive_rate": 0.120125,
+  "efficiency": {
+    "max_abs_err": 2.886579864025407e-15,
+    "mean_abs_err": 2.88223655012243e-16,
+    "n": 2000
+  },
+  "global": {
+    "rows": [
+      {
+        "feature": "annual_income",
+        "mean_abs_shap": 0.08930811648435984,
+        "corr_value_shap": -0.8050224530431273,
+        "mean_shap_low25": 0.17337398418907318,
+        "mean_shap_high75": -0.0870525121332631,
+        "share_of_total": 0.4175484783598254
+      },
+      {
+        "feature": "overdue_count_6m",
+        "mean_abs_shap": 0.0661616059130621,
+        "corr_value_shap": 0.9407775361310665,
+        "mean_shap_low25": -0.05544373605614841,
+        "mean_shap_high75": 0.08250906397764732,
+        "share_of_total": 0.3093299798756754
+      },
+      {
+        "feature": "debt_ratio",
+        "mean_abs_shap": 0.051422157921264464,
+        "corr_value_shap": 0.8779225076867972,
+        "mean_shap_low25": -0.054662894911546016,
+        "mean_shap_high75": 0.0793643848576725,
+        "share_of_total": 0.24041760860294023
+      },
+      {
+        "feature": "spending_score",
+        "mean_abs_shap": 0.002701837023354804,
+        "corr_value_shap": 0.2162774889811345,
+        "mean_shap_low25": -0.0013660282052499245,
+        "mean_shap_high75": 0.00054046414028095,
+        "share_of_total": 0.012632087455070294
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.0026843178105241516,
+        "corr_value_shap": -0.10066630487146873,
+        "mean_shap_low25": -0.0007971452526688282,
+        "mean_shap_high75": -0.002304003676417505,
+        "share_of_total": 0.012550178654980641
+      },
+      {
+        "feature": "credit_card_count",
+        "mean_abs_shap": 0.001608785451287823,
+        "corr_value_shap": 0.4501465801152051,
+        "mean_shap_low25": -0.0012809091325100236,
+        "mean_shap_high75": 0.0016223157627862457,
+        "share_of_total": 0.007521667051508085
+      }
+    ],
+    "shap_rank": [
+      "annual_income",
+      "overdue_count_6m",
+      "debt_ratio",
+      "spending_score",
+      "age",
+      "credit_card_count"
+    ],
+    "rf_importance_rank": [
+      "annual_income",
+      "overdue_count_6m",
+      "debt_ratio",
+      "spending_score",
+      "age",
+      "credit_card_count"
+    ],
+    "ranks_identical": true,
+    "top3_share": 0.967296066838441,
+    "top3_identical": true
+  },
+  "decision_rule": {
+    "reject_p_ge": 0.5,
+    "approve_p_le": 0.05
+  },
+  "test_decisions": {
+    "reject_n": 132,
+    "approve_n": 1868,
+    "confusion_at_0.5": {
+      "TN": 1724,
+      "FP": 36,
+      "FN": 144,
+      "TP": 96
+    }
+  },
+  "case_selection": {
+    "pool_sizes": {
+      "reject": 132,
+      "approve": 1099,
+      "false_negative": 144
+    },
+    "rule": "사례 선정 규칙(손으로 고르지 않는다):\n\n- 거절: p ≥ REJECT_THRESHOLD 인 고객 중 '자기 군집 중심과 가장 가까운'(가장 전형적인) 1명\n- 승인: p ≤ APPROVE_MAX_P 인 고객 중 자기 군집 중심과 가장 가까운 1명\n- 군집 대표: 각 군집에서 중심과 가장 가까운 1명(판정은 p 로 붙인다)\n- 부록(오분류): 실제 연체(y=1)인데 승인(p<0.5)된 고객 중 가장 전형적인 1명 — '잘한 예만' 방지\n극단값(p 최대/최소)을 고르지 않는 이유: 극단 사례는 설명이 쉬워 보이지만 대표성이 없다."
+  },
+  "cases": {
+    "reject": {
+      "csv_row": 5778,
+      "cluster": 3,
+      "p_overdue": 0.620239207233415,
+      "decision": "거절",
+      "actual_is_overdue": 0,
+      "base_value": 0.12010312499999996,
+      "features": {
+        "age": 45.0,
+        "annual_income": 3239.0,
+        "spending_score": 52.0,
+        "debt_ratio": 0.58,
+        "credit_card_count": 6.0,
+        "overdue_count_6m": 2.0
+      },
+      "contributions": [
+        {
+          "feature": "overdue_count_6m",
+          "shap": 0.28200783697317855,
+          "value": 2.0
+        },
+        {
+          "feature": "annual_income",
+          "shap": 0.18051496487209379,
+          "value": 3239.0
+        },
+        {
+          "feature": "debt_ratio",
+          "shap": 0.03335960415317363,
+          "value": 0.58
+        },
+        {
+          "feature": "age",
+          "shap": 0.007101829256326673,
+          "value": 45.0
+        },
+        {
+          "feature": "spending_score",
+          "shap": -0.005643618257462533,
+          "value": 52.0
+        },
+        {
+          "feature": "credit_card_count",
+          "shap": 0.002795465236104751,
+          "value": 6.0
+        }
+      ],
+      "sum_check": -1.1102230246251565e-16,
+      "post_hoc_audit": {
+        "credit_score_actual": 256.0,
+        "label_threshold_q15": 292.0,
+        "score_without_noise": 239.17,
+        "below_threshold": true
+      }
+    },
+    "approve": {
+      "csv_row": 6163,
+      "cluster": 0,
+      "p_overdue": 0.008862719519101723,
+      "decision": "승인",
+      "actual_is_overdue": 0,
+      "base_value": 0.12010312499999996,
+      "features": {
+        "age": 47.0,
+        "annual_income": 4920.0,
+        "spending_score": 51.0,
+        "debt_ratio": 0.22,
+        "credit_card_count": 6.0,
+        "overdue_count_6m": 0.0
+      },
+      "contributions": [
+        {
+          "feature": "overdue_count_6m",
+          "shap": -0.04253524382723625,
+          "value": 0.0
+        },
+        {
+          "feature": "debt_ratio",
+          "shap": -0.038729854539141656,
+          "value": 0.22
+        },
+        {
+          "feature": "annual_income",
+          "shap": -0.029412780672787978,
+          "value": 4920.0
+        },
+        {
+          "feature": "spending_score",
+          "shap": -0.0006850142895121299,
+          "value": 51.0
+        },
+        {
+          "feature": "credit_card_count",
+          "shap": 0.00010485298382425593,
+          "value": 6.0
+        },
+        {
+          "feature": "age",
+          "shap": 1.763486395551205e-05,
+          "value": 47.0
+        }
+      ],
+      "sum_check": 1.734723475976807e-18,
+      "post_hoc_audit": {
+        "credit_score_actual": 420.0,
+        "label_threshold_q15": 292.0,
+        "score_without_noise": 425.6,
+        "below_threshold": false
+      }
+    },
+    "false_negative": {
+      "csv_row": 861,
+      "cluster": 3,
+      "p_overdue": 0.26729347697162575,
+      "decision": "승인",
+      "actual_is_overdue": 1,
+      "base_value": 0.12010312499999996,
+      "features": {
+        "age": 46.0,
+        "annual_income": 4632.0,
+        "spending_score": 36.0,
+        "debt_ratio": 0.49,
+        "credit_card_count": 4.0,
+        "overdue_count_6m": 2.0
+      },
+      "contributions": [
+        {
+          "feature": "overdue_count_6m",
+          "shap": 0.204312062043932,
+          "value": 2.0
+        },
+        {
+          "feature": "debt_ratio",
+          "shap": -0.04064375178728817,
+          "value": 0.49
+        },
+        {
+          "feature": "annual_income",
+          "shap": -0.00986013988818952,
+          "value": 4632.0
+        },
+        {
+          "feature": "credit_card_count",
+          "shap": -0.005387220813948205,
+          "value": 4.0
+        },
+        {
+          "feature": "spending_score",
+          "shap": -0.0021696696387600695,
+          "value": 36.0
+        },
+        {
+          "feature": "age",
+          "shap": 0.0009390720558799803,
+          "value": 46.0
+        }
+      ],
+      "sum_check": 2.220446049250313e-16,
+      "post_hoc_audit": {
+        "credit_score_actual": 252.0,
+        "label_threshold_q15": 292.0,
+        "score_without_noise": 289.96,
+        "below_threshold": true
+      }
+    }
+  },
+  "cluster_representatives": {
+    "0": {
+      "csv_row": 6163,
+      "cluster": 0,
+      "p_overdue": 0.008862719519101723,
+      "decision": "승인",
+      "actual_is_overdue": 0,
+      "base_value": 0.12010312499999996,
+      "features": {
+        "age": 47.0,
+        "annual_income": 4920.0,
+        "spending_score": 51.0,
+        "debt_ratio": 0.22,
+        "credit_card_count": 6.0,
+        "overdue_count_6m": 0.0
+      },
+      "contributions": [
+        {
+          "feature": "overdue_count_6m",
+          "shap": -0.04253524382723625,
+          "value": 0.0
+        },
+        {
+          "feature": "debt_ratio",
+          "shap": -0.038729854539141656,
+          "value": 0.22
+        },
+        {
+          "feature": "annual_income",
+          "shap": -0.029412780672787978,
+          "value": 4920.0
+        },
+        {
+          "feature": "spending_score",
+          "shap": -0.0006850142895121299,
+          "value": 51.0
+        },
+        {
+          "feature": "credit_card_count",
+          "shap": 0.00010485298382425593,
+          "value": 6.0
+        },
+        {
+          "feature": "age",
+          "shap": 1.763486395551205e-05,
+          "value": 47.0
+        }
+      ],
+      "sum_check": 1.734723475976807e-18,
+      "post_hoc_audit": {
+        "credit_score_actual": 420.0,
+        "label_threshold_q15": 292.0,
+        "score_without_noise": 425.6,
+        "below_threshold": false
+      }
+    },
+    "1": {
+      "csv_row": 3083,
+      "cluster": 1,
+      "p_overdue": 0.01815830343634586,
+      "decision": "승인",
+      "actual_is_overdue": 0,
+      "base_value": 0.12010312499999996,
+      "features": {
+        "age": 28.0,
+        "annual_income": 5437.0,
+        "spending_score": 53.0,
+        "debt_ratio": 0.7,
+        "credit_card_count": 5.0,
+        "overdue_count_6m": 0.0
+      },
+      "contributions": [
+        {
+          "feature": "annual_income",
+          "shap": -0.07444805244665467,
+          "value": 5437.0
+        },
+        {
+          "feature": "overdue_count_6m",
+          "shap": -0.04748628886870869,
+          "value": 0.0
+        },
+        {
+          "feature": "debt_ratio",
+          "shap": 0.019380875380970126,
+          "value": 0.7
+        },
+        {
+          "feature": "spending_score",
+          "shap": 0.0008251651875625554,
+          "value": 53.0
+        },
+        {
+          "feature": "age",
+          "shap": -0.0003130001013505355,
+          "value": 28.0
+        },
+        {
+          "feature": "credit_card_count",
+          "shap": 9.647928452696931e-05,
+          "value": 5.0
+        }
+      ],
+      "sum_check": -1.491862189340054e-16,
+      "post_hoc_audit": {
+        "credit_score_actual": 379.0,
+        "label_threshold_q15": 292.0,
+        "score_without_noise": 393.11,
+        "below_threshold": false
+      }
+    },
+    "2": {
+      "csv_row": 7715,
+      "cluster": 2,
+      "p_overdue": 0.0453579825395245,
+      "decision": "승인",
+      "actual_is_overdue": 0,
+      "base_value": 0.12010312499999996,
+      "features": {
+        "age": 54.0,
+        "annual_income": 4613.0,
+        "spending_score": 59.0,
+        "debt_ratio": 0.72,
+        "credit_card_count": 5.0,
+        "overdue_count_6m": 0.0
+      },
+      "contributions": [
+        {
+          "feature": "overdue_count_6m",
+          "shap": -0.07003913225082826,
+          "value": 0.0
+        },
+        {
+          "feature": "annual_income",
+          "shap": -0.039277199699320545,
+          "value": 4613.0
+        },
+        {
+          "feature": "debt_ratio",
+          "shap": 0.030962253346986428,
+          "value": 0.72
+        },
+        {
+          "feature": "age",
+          "shap": 0.002445721065099501,
+          "value": 54.0
+        },
+        {
+          "feature": "spending_score",
+          "shap": 0.0011827677612458176,
+          "value": 59.0
+        },
+        {
+          "feature": "credit_card_count",
+          "shap": -1.955268365841949e-05,
+          "value": 5.0
+        }
+      ],
+      "sum_check": -1.3877787807814457e-17,
+      "post_hoc_audit": {
+        "credit_score_actual": 393.0,
+        "label_threshold_q15": 292.0,
+        "score_without_noise": 366.39,
+        "below_threshold": false
+      }
+    },
+    "3": {
+      "csv_row": 861,
+      "cluster": 3,
+      "p_overdue": 0.26729347697162575,
+      "decision": "승인",
+      "actual_is_overdue": 1,
+      "base_value": 0.12010312499999996,
+      "features": {
+        "age": 46.0,
+        "annual_income": 4632.0,
+        "spending_score": 36.0,
+        "debt_ratio": 0.49,
+        "credit_card_count": 4.0,
+        "overdue_count_6m": 2.0
+      },
+      "contributions": [
+        {
+          "feature": "overdue_count_6m",
+          "shap": 0.204312062043932,
+          "value": 2.0
+        },
+        {
+          "feature": "debt_ratio",
+          "shap": -0.04064375178728817,
+          "value": 0.49
+        },
+        {
+          "feature": "annual_income",
+          "shap": -0.00986013988818952,
+          "value": 4632.0
+        },
+        {
+          "feature": "credit_card_count",
+          "shap": -0.005387220813948205,
+          "value": 4.0
+        },
+        {
+          "feature": "spending_score",
+          "shap": -0.0021696696387600695,
+          "value": 36.0
+        },
+        {
+          "feature": "age",
+          "shap": 0.0009390720558799803,
+          "value": 46.0
+        }
+      ],
+      "sum_check": 2.220446049250313e-16,
+      "post_hoc_audit": {
+        "credit_score_actual": 252.0,
+        "label_threshold_q15": 292.0,
+        "score_without_noise": 289.96,
+        "below_threshold": true
+      }
+    }
+  },
+  "dependence": {
+    "annual_income": {
+      "feature": "annual_income",
+      "table": [
+        {
+          "lo": 1500.0,
+          "hi": 2452.3,
+          "n": 200,
+          "mean_shap": 0.3002127373878159
+        },
+        {
+          "lo": 2452.3,
+          "hi": 3355.2,
+          "n": 200,
+          "mean_shap": 0.1232723437053238
+        },
+        {
+          "lo": 3355.2,
+          "hi": 3935.4,
+          "n": 200,
+          "mean_shap": 0.01201239133714439
+        },
+        {
+          "lo": 3935.4,
+          "hi": 4475.6,
+          "n": 200,
+          "mean_shap": -0.0162958915871436
+        },
+        {
+          "lo": 4475.6,
+          "hi": 4968.0,
+          "n": 199,
+          "mean_shap": -0.03182423873780025
+        },
+        {
+          "lo": 4968.0,
+          "hi": 5490.4,
+          "n": 201,
+          "mean_shap": -0.061531994520721715
+        },
+        {
+          "lo": 5490.4,
+          "hi": 6048.6,
+          "n": 200,
+          "mean_shap": -0.07568853075444418
+        },
+        {
+          "lo": 6048.6,
+          "hi": 6647.8,
+          "n": 200,
+          "mean_shap": -0.08276131449271118
+        },
+        {
+          "lo": 6647.8,
+          "hi": 7507.500000000001,
+          "n": 200,
+          "mean_shap": -0.08627588642888911
+        },
+        {
+          "lo": 7507.500000000001,
+          "hi": 11316.0,
+          "n": 200,
+          "mean_shap": -0.08848164909896733
+        }
+      ],
+      "sign_flips": [
+        {
+          "at": 3883.0163477229007,
+          "bins": [
+            [
+              3355.2,
+              3935.4
+            ],
+            [
+              3935.4,
+              4475.6
+            ]
+          ]
+        }
+      ],
+      "steps": null,
+      "corr_value_shap": -0.8050224530431273,
+      "shap_range": [
+        -0.19572407921270077,
+        0.4095841020458055
+      ],
+      "interaction_partner": "overdue_count_6m",
+      "role": "summary 상위",
+      "figure": "figures/07_dependence_annual_income.png"
+    },
+    "overdue_count_6m": {
+      "feature": "overdue_count_6m",
+      "table": [
+        {
+          "value": 0.0,
+          "n": 1208,
+          "mean_shap": -0.05544373605614841,
+          "min_shap": -0.10782357129971233,
+          "max_shap": -0.029841291145467696
+        },
+        {
+          "value": 1.0,
+          "n": 604,
+          "mean_shap": 0.0451475177654618,
+          "min_shap": 0.019006383621319865,
+          "max_shap": 0.12092092857489392
+        },
+        {
+          "value": 2.0,
+          "n": 162,
+          "mean_shap": 0.1889099118448997,
+          "min_shap": 0.10007630172387574,
+          "max_shap": 0.30412145655749434
+        },
+        {
+          "value": 3.0,
+          "n": 21,
+          "mean_shap": 0.2794777132805354,
+          "min_shap": 0.2023459937874999,
+          "max_shap": 0.37987250392437966
+        },
+        {
+          "value": 4.0,
+          "n": 5,
+          "mean_shap": 0.32112804843855025,
+          "min_shap": 0.2909770314356164,
+          "max_shap": 0.3435634741979788
+        }
+      ],
+      "sign_flips": [
+        {
+          "between": [
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "increase": 0.10059125382161022
+        },
+        {
+          "from": 1.0,
+          "to": 2.0,
+          "increase": 0.1437623940794379
+        },
+        {
+          "from": 2.0,
+          "to": 3.0,
+          "increase": 0.0905678014356357
+        },
+        {
+          "from": 3.0,
+          "to": 4.0,
+          "increase": 0.04165033515801486
+        }
+      ],
+      "corr_value_shap": 0.9407775361310665,
+      "shap_range": [
+        -0.10782357129971233,
+        0.37987250392437966
+      ],
+      "interaction_partner": "annual_income",
+      "role": "summary 상위",
+      "figure": "figures/08_dependence_overdue_count_6m.png"
+    },
+    "debt_ratio": {
+      "feature": "debt_ratio",
+      "table": [
+        {
+          "lo": 0.0,
+          "hi": 0.1,
+          "n": 182,
+          "mean_shap": -0.0558740382807962
+        },
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 216,
+          "mean_shap": -0.05435665472136355
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.31,
+          "n": 187,
+          "mean_shap": -0.05207330376549342
+        },
+        {
+          "lo": 0.31,
+          "hi": 0.4,
+          "n": 198,
+          "mean_shap": -0.04462059960669912
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 204,
+          "mean_shap": -0.036960665981906164
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.59,
+          "n": 199,
+          "mean_shap": -0.013230135224267008
+        },
+        {
+          "lo": 0.59,
+          "hi": 0.7030000000000017,
+          "n": 214,
+          "mean_shap": 0.02993701057468224
+        },
+        {
+          "lo": 0.7030000000000017,
+          "hi": 0.81,
+          "n": 189,
+          "mean_shap": 0.05559521414759336
+        },
+        {
+          "lo": 0.81,
+          "hi": 0.9,
+          "n": 200,
+          "mean_shap": 0.07341641378211186
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 211,
+          "mean_shap": 0.09247278333216652
+        }
+      ],
+      "sign_flips": [
+        {
+          "at": 0.5761083510482131,
+          "bins": [
+            [
+              0.5,
+              0.59
+            ],
+            [
+              0.59,
+              0.7030000000000017
+            ]
+          ]
+        }
+      ],
+      "steps": null,
+      "corr_value_shap": 0.8779225076867972,
+      "shap_range": [
+        -0.12280445239900734,
+        0.17003623092233297
+      ],
+      "interaction_partner": "annual_income",
+      "role": "비즈니스 의미(DSR)",
+      "figure": "figures/09_dependence_debt_ratio.png"
+    }
+  },
+  "cluster_shap": [
+    {
+      "cluster": 0,
+      "n_test": 673,
+      "mean_p": 0.048365599402726306,
+      "reject_share": 0.004457652303120356,
+      "mean_shap": {
+        "age": 0.00022706668922706515,
+        "annual_income": -0.0001807014636858881,
+        "spending_score": 7.903187333820069e-05,
+        "debt_ratio": -0.04867993598785082,
+        "credit_card_count": 4.786643223915953e-05,
+        "overdue_count_6m": -0.023230853140541307
+      }
+    },
+    {
+      "cluster": 1,
+      "n_test": 586,
+      "mean_p": 0.1088959039192864,
+      "reject_share": 0.05460750853242321,
+      "mean_shap": {
+        "age": 0.0007758298794381192,
+        "annual_income": -0.015616310914748818,
+        "spending_score": 7.548886097001216e-05,
+        "debt_ratio": 0.022111924390066,
+        "credit_card_count": -0.00011477355635028699,
+        "overdue_count_6m": -0.018439379740088652
+      }
+    },
+    {
+      "cluster": 2,
+      "n_test": 553,
+      "mean_p": 0.14320257608164505,
+      "reject_share": 0.07956600361663653,
+      "mean_shap": {
+        "age": -0.0011031327028448784,
+        "annual_income": 0.01095603802634745,
+        "spending_score": -0.00010522645184136562,
+        "debt_ratio": 0.03719322773821942,
+        "credit_card_count": 0.0001496687650954864,
+        "overdue_count_6m": -0.023991124293331105
+      }
+    },
+    {
+      "cluster": 3,
+      "n_test": 188,
+      "mean_p": 0.3296437051769924,
+      "reject_share": 0.28191489361702127,
+      "mean_shap": {
+        "age": -0.001181734491935159,
+        "annual_income": 0.009106206695062286,
+        "spending_score": 9.821279711549411e-05,
+        "debt_ratio": -0.001650327759228254,
+        "credit_card_count": 0.0006252551702450823,
+        "overdue_count_6m": 0.20254296776573272
+      }
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "rows": [
+    {
+      "k": 2,
+      "wcss": 52274.24482339003,
+      "wcss_per_n": 5.227424482339003,
+      "silhouette": 0.13750279073472216,
+      "sil_boot_mean": 0.137109040657494,
+      "sil_boot_sd": 0.0018212467522491097,
+      "sizes": [
+        3931,
+        6069
+      ],
+      "stability_ari_min": 1.0,
+      "stability_ari_mean": 1.0,
+      "single_feature_ari_max": 1.0,
+      "single_feature": "overdue_count_6m"
+    },
+    {
+      "k": 3,
+      "wcss": 47154.26382438244,
+      "wcss_per_n": 4.715426382438244,
+      "silhouette": 0.12122848477074422,
+      "sil_boot_mean": 0.12062252997773662,
+      "sil_boot_sd": 0.0021533611829377547,
+      "sizes": [
+        3211,
+        3868,
+        2921
+      ],
+      "stability_ari_min": 0.23529248374013825,
+      "stability_ari_mean": 0.9207347900930714,
+      "single_feature_ari_max": 0.34835414829174177,
+      "single_feature": "overdue_count_6m"
+    },
+    {
+      "k": 4,
+      "wcss": 43138.25069458079,
+      "wcss_per_n": 4.313825069458079,
+      "silhouette": 0.1290663833051344,
+      "sil_boot_mean": 0.12877438890019632,
+      "sil_boot_sd": 0.0016613780160503768,
+      "sizes": [
+        3349,
+        963,
+        2962,
+        2726
+      ],
+      "stability_ari_min": 0.9587376696192734,
+      "stability_ari_mean": 0.969016097235652,
+      "single_feature_ari_max": 0.2456297368227849,
+      "single_feature": "debt_ratio"
+    },
+    {
+      "k": 5,
+      "wcss": 39827.16243635335,
+      "wcss_per_n": 3.982716243635335,
+      "silhouette": 0.1314583913975521,
+      "sil_boot_mean": 0.13191325720563882,
+      "sil_boot_sd": 0.001748890095564657,
+      "sizes": [
+        2256,
+        2291,
+        963,
+        2245,
+        2245
+      ],
+      "stability_ari_min": 0.27221039703656674,
+      "stability_ari_mean": 0.8742766478970013,
+      "single_feature_ari_max": 0.17656628182742037,
+      "single_feature": "credit_card_count"
+    },
+    {
+      "k": 6,
+      "wcss": 37296.417304386785,
+      "wcss_per_n": 3.7296417304386784,
+      "silhouette": 0.13295816510443606,
+      "sil_boot_mean": 0.1323396130933468,
+      "sil_boot_sd": 0.0019205714471207636,
+      "sizes": [
+        962,
+        1758,
+        1842,
+        1922,
+        1788,
+        1728
+      ],
+      "stability_ari_min": 0.4658211062195491,
+      "stability_ari_mean": 0.8341665664156996,
+      "single_feature_ari_max": 0.11009994494114102,
+      "single_feature": "credit_card_count"
+    },
+    {
+      "k": 7,
+      "wcss": 35262.362681605446,
+      "wcss_per_n": 3.5262362681605444,
+      "silhouette": 0.13200938342171056,
+      "sil_boot_mean": 0.1312040718683731,
+      "sil_boot_sd": 0.0016198383308044237,
+      "sizes": [
+        1436,
+        1354,
+        1497,
+        1510,
+        1609,
+        946,
+        1648
+      ],
+      "stability_ari_min": 0.67799608972434,
+      "stability_ari_mean": 0.7750901923131501,
+      "single_feature_ari_max": 0.09209793943538754,
+      "single_feature": "credit_card_count"
+    },
+    {
+      "k": 8,
+      "wcss": 33673.87849522141,
+      "wcss_per_n": 3.367387849522141,
+      "silhouette": 0.12802026104061112,
+      "sil_boot_mean": 0.1272117706034564,
+      "sil_boot_sd": 0.0021189057336791664,
+      "sizes": [
+        1370,
+        1297,
+        944,
+        1246,
+        1306,
+        1332,
+        1225,
+        1280
+      ],
+      "stability_ari_min": 0.42417971230118207,
+      "stability_ari_mean": 0.8222089710939651,
+      "single_feature_ari_max": 0.08519051033910768,
+      "single_feature": "credit_card_count"
+    }
+  ],
+  "elbow": {
+    "wcss": {
+      "1": 60000.00000000025,
+      "2": 52274.24482339003,
+      "3": 47154.26382438244,
+      "4": 43138.25069458079,
+      "5": 39827.16243635335,
+      "6": 37296.417304386785,
+      "7": 35262.362681605446,
+      "8": 33673.87849522141,
+      "9": 32069.60049160944,
+      "10": 30639.320325848912
+    },
+    "knee_k": 5,
+    "kneedle_dist": [
+      0.0,
+      0.152,
+      0.2153,
+      0.241,
+      0.2426,
+      0.2177,
+      0.1759,
+      0.1189,
+      0.0624,
+      0.0
+    ]
+  },
+  "rules": {
+    "R1_single_feature_ari": 0.95,
+    "R2_stability_min_ari": 0.8,
+    "n_init": 50,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "choice": {
+    "chosen_k": 4,
+    "silhouette_best_k": 2,
+    "silhouette_best": 0.13750279073472216,
+    "chosen_silhouette": 0.1290663833051344,
+    "elbow_knee_k": 5,
+    "elbow_agrees": true,
+    "candidates": [
+      4
+    ],
+    "trace": [
+      {
+        "k": 2,
+        "통과": false,
+        "사유": [
+          "R1 제외: overdue_count_6m 단일 분할과 ARI 1.000"
+        ]
+      },
+      {
+        "k": 3,
+        "통과": false,
+        "사유": [
+          "R2 제외: 시드 ARI 최저 0.235 < 0.8"
+        ]
+      },
+      {
+        "k": 4,
+        "통과": true,
+        "사유": [
+          "R1·R2 통과"
+        ]
+      },
+      {
+        "k": 5,
+        "통과": false,
+        "사유": [
+          "R2 제외: 시드 ARI 최저 0.272 < 0.8"
+        ]
+      },
+      {
+        "k": 6,
+        "통과": false,
+        "사유": [
+          "R2 제외: 시드 ARI 최저 0.466 < 0.8"
+        ]
+      },
+      {
+        "k": 7,
+        "통과": false,
+        "사유": [
+          "R2 제외: 시드 ARI 최저 0.678 < 0.8"
+        ]
+      },
+      {
+        "k": 8,
+        "통과": false,
+        "사유": [
+          "R2 제외: 시드 ARI 최저 0.424 < 0.8"
+        ]
+      }
+    ]
+  },
+  "k2_equivalent_to": {
+    "feature": "overdue_count_6m",
+    "ari": 1.0
+  },
+  "scaling_compare": {
+    "none": {
+      "silhouette_sample": 0.5291660493320022,
+      "sizes": [
+        3119,
+        2011,
+        1578,
+        3292
+      ],
+      "dominant_feature": "annual_income",
+      "dominant_ari": 0.952569920854005,
+      "feature_std": {
+        "age": 14.342771832529442,
+        "annual_income": 1934.3612056155155,
+        "spending_score": 28.715779187756684,
+        "debt_ratio": 0.28791229789468875,
+        "credit_card_count": 2.571414472620079,
+        "overdue_count_6m": 0.7156563421084172
+      }
+    },
+    "standard": {
+      "silhouette_sample": 0.12783571992381546,
+      "sizes": [
+        3349,
+        963,
+        2962,
+        2726
+      ],
+      "dominant_feature": "debt_ratio",
+      "dominant_ari": 0.2456297368227849,
+      "feature_std": {
+        "age": 1.0000000000000002,
+        "annual_income": 0.9999999999999999,
+        "spending_score": 1.0,
+        "debt_ratio": 1.0,
+        "credit_card_count": 1.0,
+        "overdue_count_6m": 1.0
+      }
+    },
+    "robust": {
+      "silhouette_sample": 0.14248229887733427,
+      "sizes": [
+        2854,
+        2850,
+        3336,
+        960
+      ],
+      "dominant_feature": "credit_card_count",
+      "dominant_ari": 0.2607728740720582,
+      "feature_std": {
+        "age": 0.5737108733011778,
+        "annual_income": 0.7179590630474215,
+        "spending_score": 0.5743155837551337,
+        "debt_ratio": 0.5758245957893775,
+        "credit_card_count": 0.6428536181550197,
+        "overdue_count_6m": 0.7156563421084172
+      }
+    }
+  }
+}
