@@ -170,6 +170,23 @@ def test_dependence_변수_선택_규칙():
     assert deps[2] == C.BUSINESS_FEATURE and len(deps) == 3
 
 
+def test_부호_전환점은_관측값_사이에_있다():
+    """이산 피처는 '값 a 와 b 사이'(인접 관측값, 평균 SHAP 부호가 실제로 바뀜),
+    연속 피처는 인접 두 구간의 경계 근처(두 구간 중심 사이)여야 한다 (studylog 09 T6)."""
+    for f, d in rj("xai.json")["dependence"].items():
+        tab = d["table"]
+        for fl in d["sign_flips"]:
+            if "between" in fl:
+                vals = [r["value"] for r in tab]
+                a, b = fl["between"]
+                i = vals.index(a)
+                assert vals[i + 1] == b, (f, fl)
+                assert tab[i]["mean_shap"] < 0 < tab[i + 1]["mean_shap"] or tab[i]["mean_shap"] > 0 > tab[i + 1]["mean_shap"]
+            else:
+                (lo1, hi1), (lo2, hi2) = fl["bins"]
+                assert (lo1 + hi1) / 2 <= fl["at"] <= (lo2 + hi2) / 2, (f, fl)
+
+
 def test_리포트_숫자_전수대조():
     import subprocess
     r = subprocess.run([sys.executable, "scripts/cross_check_readme.py"], cwd=ROOT, capture_output=True, text=True)
