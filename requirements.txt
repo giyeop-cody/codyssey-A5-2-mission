@@ -1,4 +1,7 @@
 numpy>=2.0
 pandas>=2.2
+scikit-learn==1.6.1   # A5-1 과 같은 버전 — RF 재현(float 완전 일치)의 전제
+shap==0.52.0          # 0.53 과 API 차이(studylog 09 T3). 클래스 축 [:, :, 1] 명시
 matplotlib>=3.9
 pytest>=8
+streamlit>=1.30       # 보너스 1(app.py)
