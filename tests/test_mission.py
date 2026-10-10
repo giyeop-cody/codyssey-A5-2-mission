@@ -226,3 +226,17 @@ def test_대시보드가_실제로_렌더링된다():
     assert not at.exception
     assert at.metric[1].value == "거절"
     assert at.metric[0].value == f"{rj('xai.json')['cases']['reject']['p_overdue']*100:.1f}%"
+
+
+def test_라벨잡음_상한_유도가_데이터와_맞고_RF는_상한을_넘지_않는다():
+    """src/ceiling.py 의 오라클 p* 유도를 데이터로 검산(잔차 sd≈30, 문턱 아래 y=1≈0.8, 위 0) — 유도가 틀리면 '상한' 서술 전체가 무너진다."""
+    c = rj("label_ceiling.json")
+    d = c["derivation_checks"]
+    assert 28 < d["resid_std"] < 32 and abs(d["resid_mean"]) < 2
+    assert abs(d["share_y1_below_T"] - 0.8) < 0.03 and d["share_y1_at_or_above_T"] == 0.0
+    assert abs(d["oracle_mean_all"] - d["actual_rate_all"]) < 0.01
+    assert c["auc"]["oracle"] >= c["auc"]["rf"] and c["auc"]["gap_boot_ci95"][0] > 0
+    assert c["auc"]["rf"] == rj("model.json")["test_auc"]          # 같은 모델·같은 test 를 썼다
+    # 사례 감사의 p* 는 같은 함수에서 나온다
+    for rec in rj("xai.json")["cases"].values():
+        assert 0 <= rec["post_hoc_audit"]["p_star_true_risk"] <= c["max_true_risk"]

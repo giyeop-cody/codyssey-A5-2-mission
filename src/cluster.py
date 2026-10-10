@@ -124,7 +124,7 @@ def choose_k(sw: dict) -> dict:
         "silhouette_best": sil_best["silhouette"],
         "chosen_silhouette": chosen["silhouette"],
         "elbow_knee_k": sw["knee"],
-        "elbow_agrees": abs(sw["knee"] - chosen["k"]) <= 1,
+        "elbow_knee_within_1_of_chosen": abs(sw["knee"] - chosen["k"]) <= 1,   # 이름에 규칙을 박는다(knee=5 ≠ 4 인데 "agrees" 로 읽히던 문제)
         "candidates": [r["k"] for r in cand],
         "trace": trace,
     }
