@@ -1,0 +1,51 @@
+{
+  "rows": 10000,
+  "cols": [
+    "age",
+    "annual_income",
+    "spending_score",
+    "debt_ratio",
+    "credit_card_count",
+    "overdue_count_6m",
+    "credit_score",
+    "is_overdue"
+  ],
+  "na_total": 0,
+  "overdue_rate": 0.1201,
+  "overdue_count_dist": {
+    "0": 6069,
+    "1": 2968,
+    "2": 813,
+    "3": 134,
+    "4": 16
+  },
+  "income_floor_1500_rows": 408,
+  "sha256": {
+    "data_gen.py": "12a54b54c21c523734af8a2dc1f5041217c199503185059d1da2db5387b9dc8a",
+    "finance_data.csv": "4ddf83dd154ee23bb2374a2bbc1aa56d537ef7ad5114c2f162078756542fe1a2"
+  },
+  "matches_a51": {
+    "data_gen.py": true,
+    "finance_data.csv": true
+  },
+  "cluster_input_features": [
+    "age",
+    "annual_income",
+    "spending_score",
+    "debt_ratio",
+    "credit_card_count",
+    "overdue_count_6m"
+  ],
+  "excluded_targets": [
+    "credit_score",
+    "is_overdue"
+  ],
+  "env": {
+    "python": "3.13.16",
+    "sklearn": "1.6.1",
+    "shap": "0.52.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "csv_unchanged_after_run": true
+}

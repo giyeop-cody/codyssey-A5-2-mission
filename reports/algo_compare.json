@@ -1,0 +1,76 @@
+{
+  "kmeans": {
+    "silhouette": 0.1290663833051344,
+    "sizes": [
+      3349,
+      2962,
+      2726,
+      963
+    ],
+    "ari_vs_overdue_level": 0.12702403441694834
+  },
+  "agglomerative_ward": {
+    "silhouette": 0.07469977557998804,
+    "sizes": [
+      4215,
+      1584,
+      2149,
+      2052
+    ],
+    "ari_vs_kmeans": 0.15777857349569518,
+    "ari_vs_overdue_level": 0.11868214496446704
+  },
+  "dbscan": [
+    {
+      "eps_quantile": 0.5,
+      "eps": 0.8138568495101636,
+      "min_samples": 12,
+      "n_clusters": 4,
+      "noise_share": 0.2283,
+      "silhouette_non_noise": -0.009765346465343487,
+      "largest_cluster_share": 0.5705,
+      "ari_vs_kmeans": 0.08493323877887726,
+      "ari_vs_overdue_level": 0.7708467842993737
+    },
+    {
+      "eps_quantile": 0.75,
+      "eps": 0.938056425561427,
+      "min_samples": 12,
+      "n_clusters": 5,
+      "noise_share": 0.1137,
+      "silhouette_non_noise": 0.02559015810828777,
+      "largest_cluster_share": 0.5983,
+      "ari_vs_kmeans": 0.11389594965352125,
+      "ari_vs_overdue_level": 0.9447705998258359
+    },
+    {
+      "eps_quantile": 0.9,
+      "eps": 1.1301391067934106,
+      "min_samples": 12,
+      "n_clusters": 3,
+      "noise_share": 0.0358,
+      "silhouette_non_noise": 0.09558229669621925,
+      "largest_cluster_share": 0.6055,
+      "ari_vs_kmeans": 0.1145448888248684,
+      "ari_vs_overdue_level": 0.9847333100042662
+    },
+    {
+      "eps_quantile": 0.95,
+      "eps": 1.2951770964290812,
+      "min_samples": 12,
+      "n_clusters": 3,
+      "noise_share": 0.0193,
+      "silhouette_non_noise": 0.09870380958165301,
+      "largest_cluster_share": 0.6066,
+      "ari_vs_kmeans": 0.11879578627957885,
+      "ari_vs_overdue_level": 0.9925183367520645
+    }
+  ],
+  "kdist_quantiles": {
+    "0.05": 0.6444341393635707,
+    "0.25": 0.7254972979907304,
+    "0.5": 0.8138568495101636,
+    "0.75": 0.938056425561427,
+    "0.95": 1.2951770964290812
+  }
+}
