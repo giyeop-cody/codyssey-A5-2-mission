@@ -1,0 +1,11 @@
+{
+  "mission": "A5-2",
+  "command": "TASKMAP_DIR=<codyssey-taskmap> python -m pytest -q",
+  "exit_code": 0,
+  "summary": [
+    "    ParserElement.resetCache()",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "28 passed, 1154 warnings in 9.44s"
+  ]
+}
