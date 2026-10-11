@@ -1,96 +1,52 @@
 {
-  "k": 4,
+  "k": 2,
   "relabel_rule": "군집 번호 = 사후 실제 연체율 오름차순(C0 가장 낮음). 번호 고정용이며 군집 입력에는 타깃 없음",
   "profile": {
     "0": {
-      "n": 3349,
-      "age": 46.00209017617199,
-      "annual_income": 4995.730068677217,
-      "spending_score": 54.49178859361003,
-      "debt_ratio": 0.20088683189011644,
-      "credit_card_count": 5.181546730367274,
-      "overdue_count_6m": 0.31054045983875783,
-      "share": 0.3349,
-      "overdue_ge1_share": 0.31054045983875783,
+      "n": 6069,
+      "age": 44.49925852694019,
+      "annual_income": 5020.146646894052,
+      "spending_score": 49.47520184544406,
+      "debt_ratio": 0.49802603394298894,
+      "credit_card_count": 4.998517053880375,
+      "overdue_count_6m": 0.0,
+      "share": 0.6069,
+      "overdue_ge1_share": 0.0,
       "overdue_ge2_share": 0.0,
-      "actual_overdue_rate": 0.030755449387876978,
-      "credit_score_mean": 413.8008360704688
+      "actual_overdue_rate": 0.05025539627615752,
+      "credit_score_mean": 400.2893392651178
     },
     "1": {
-      "n": 2962,
-      "age": 31.00067521944632,
-      "annual_income": 5274.995611073599,
-      "spending_score": 45.40715732613099,
-      "debt_ratio": 0.6619581363943282,
-      "credit_card_count": 4.914584740040513,
-      "overdue_count_6m": 0.33457123565158675,
-      "share": 0.2962,
-      "overdue_ge1_share": 0.33457123565158675,
-      "overdue_ge2_share": 0.0,
-      "actual_overdue_rate": 0.10938555030384875,
-      "credit_score_mean": 374.95037137069545
-    },
-    "2": {
-      "n": 2726,
-      "age": 57.63242846661775,
-      "annual_income": 4819.168011738811,
-      "spending_score": 48.738444607483494,
-      "debt_ratio": 0.7000917094644168,
-      "credit_card_count": 4.958547322083639,
-      "overdue_count_6m": 0.3437270726338958,
-      "share": 0.2726,
-      "overdue_ge1_share": 0.3437270726338958,
-      "overdue_ge2_share": 0.0,
-      "actual_overdue_rate": 0.14636830520909758,
-      "credit_score_mean": 356.475788701394
-    },
-    "3": {
-      "n": 963,
-      "age": 44.87331256490135,
-      "annual_income": 5029.619937694704,
-      "spending_score": 50.770508826583594,
-      "debt_ratio": 0.4892731048805815,
-      "credit_card_count": 4.936656282450675,
-      "overdue_count_6m": 2.1723779854620977,
-      "share": 0.0963,
+      "n": 3931,
+      "age": 44.80742813533452,
+      "annual_income": 5054.322818621216,
+      "spending_score": 50.49020605443907,
+      "debt_ratio": 0.5063825998473671,
+      "credit_card_count": 5.048333757313661,
+      "overdue_count_6m": 1.2872042737216993,
+      "share": 0.3931,
       "overdue_ge1_share": 1.0,
-      "overdue_ge2_share": 1.0,
-      "actual_overdue_rate": 0.3894080996884735,
-      "credit_score_mean": 292.6323987538941
+      "overdue_ge2_share": 0.24497583312134316,
+      "actual_overdue_rate": 0.2279318239633681,
+      "credit_score_mean": 335.9511574662936
     }
   },
   "zprofile": {
     "0": {
-      "age": 0.09633355339574716,
-      "annual_income": -0.01956781970859401,
-      "spending_score": 0.1608031794442407,
-      "debt_ratio": -1.043457227449768,
-      "credit_card_count": 0.063562965872528,
-      "overdue_count_6m": -0.2731192734006839
+      "age": -0.008446168876859547,
+      "annual_income": -0.006945265996312866,
+      "spending_score": -0.013894735432638299,
+      "debt_ratio": -0.011409606609484525,
+      "credit_card_count": -0.007615631913151143,
+      "overdue_count_6m": -0.707043269552056
     },
     "1": {
-      "age": -0.9495880531031042,
-      "annual_income": 0.12480311865889662,
-      "spending_score": -0.15556055939354718,
-      "debt_ratio": 0.5579724713707399,
-      "credit_card_count": -0.04025615514795339,
-      "overdue_count_6m": -0.23954062063274909
-    },
-    "2": {
-      "age": 0.9072185361762811,
-      "annual_income": -0.11084449359237533,
-      "spending_score": -0.03955161324686431,
-      "debt_ratio": 0.6904210445957603,
-      "credit_card_count": -0.023159501725787793,
-      "overdue_count_6m": -0.22674699827018502
-    },
-    "3": {
-      "age": 0.017633451041014575,
-      "annual_income": -0.0020478917245629123,
-      "spending_score": 0.03121311181295558,
-      "debt_ratio": -0.04181097927196468,
-      "credit_card_count": -0.031672730482200304,
-      "overdue_count_6m": 2.328461144566581
+      "age": 0.013039887792842228,
+      "annual_income": 0.01072267090603513,
+      "spending_score": 0.02145183142729104,
+      "debt_ratio": 0.017615085859313012,
+      "credit_card_count": 0.011757636754239614,
+      "overdue_count_6m": 1.0915913515419555
     }
   },
   "population_mean": {
@@ -105,77 +61,61 @@
   "population_overdue_ge2_share": 0.0963,
   "pca": {
     "evr": [
-      0.17474758128332868,
-      0.17132829253633725
+      0.2125399231372797,
+      0.21056956755940714
     ],
-    "evr_2d_sum": 0.3460758738196659,
+    "evr_2d_sum": 0.42310949069668685,
     "evr_all": [
-      0.17474758128332868,
-      0.17132829253633725,
-      0.16681662688149174,
-      0.16473215349393594,
-      0.16242934942129078,
-      0.1599459963836156
+      0.2125399231372797,
+      0.21056956755940714,
+      0.17004417514952958,
+      0.14139937555613774,
+      0.13374000270797645,
+      0.1317069558896694
     ],
     "loadings": {
       "PC1": {
-        "age": 0.4256,
-        "annual_income": -0.0752,
-        "spending_score": 0.6249,
-        "debt_ratio": -0.5583,
-        "credit_card_count": 0.2391,
-        "overdue_count_6m": 0.2319
+        "age": -0.0444,
+        "annual_income": 0.9521,
+        "spending_score": -0.0,
+        "debt_ratio": -0.022,
+        "credit_card_count": 0.0527,
+        "overdue_count_6m": 0.2971
       },
       "PC2": {
-        "age": -0.5012,
-        "annual_income": 0.6914,
-        "spending_score": 0.0352,
-        "debt_ratio": -0.2391,
-        "credit_card_count": 0.4608,
-        "overdue_count_6m": -0.0015
+        "age": 0.0314,
+        "annual_income": -0.2959,
+        "spending_score": 0.0335,
+        "debt_ratio": 0.0078,
+        "credit_card_count": -0.0027,
+        "overdue_count_6m": 0.9541
       }
     },
     "feature_var_captured_2d": {
-      "age": 0.44818248214099776,
-      "annual_income": 0.49731959769088363,
-      "spending_score": 0.4107156520495331,
-      "debt_ratio": 0.38559429351350083,
-      "credit_card_count": 0.2782358192778131,
-      "overdue_count_6m": 0.05640739824526616
+      "age": 0.004628112428050215,
+      "annual_income": 0.9957846944699766,
+      "spending_score": 0.0017428866991168715,
+      "debt_ratio": 0.0008496810432698619,
+      "credit_card_count": 0.0034831485021268927,
+      "overdue_count_6m": 0.9990088222362934
     }
   },
   "centroids_raw": {
     "0": {
-      "age": 46.0021,
-      "annual_income": 4995.7301,
-      "spending_score": 54.4918,
-      "debt_ratio": 0.2009,
-      "credit_card_count": 5.1815,
-      "overdue_count_6m": 0.3105
+      "age": 44.4993,
+      "annual_income": 5020.1466,
+      "spending_score": 49.4752,
+      "debt_ratio": 0.498,
+      "credit_card_count": 4.9985,
+      "overdue_count_6m": 0.0
     },
     "1": {
-      "age": 31.0007,
-      "annual_income": 5274.9956,
-      "spending_score": 45.4072,
-      "debt_ratio": 0.662,
-      "credit_card_count": 4.9146,
-      "overdue_count_6m": 0.3346
-    },
-    "2": {
-      "age": 57.6324,
-      "annual_income": 4819.168,
-      "spending_score": 48.7384,
-      "debt_ratio": 0.7001,
-      "credit_card_count": 4.9585,
-      "overdue_count_6m": 0.3437
-    },
-    "3": {
-      "age": 44.8733,
-      "annual_income": 5029.6199,
-      "spending_score": 50.7705,
-      "debt_ratio": 0.4893,
-      "credit_card_count": 4.9367,
-      "overdue_count_6m": 2.1724
+      "age": 44.8074,
+      "annual_income": 5054.3228,
+      "spending_score": 50.4902,
+      "debt_ratio": 0.5064,
+      "credit_card_count": 5.0483,
+      "overdue_count_6m": 1.2872
     }
   }
 }

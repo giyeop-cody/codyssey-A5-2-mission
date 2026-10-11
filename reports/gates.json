@@ -1,11 +1,11 @@
 {
   "G1": {
-    "value": "k=2~8 표 완비 · 실루엣 최대 k=2 (0.1375) — R1 로 제외(overdue_count_6m 단일 분할과 ARI 1.000) · R1·R2 통과 후보 [4] → 선택 k=4 (실루엣 0.1291) · 엘보 knee k=5",
+    "value": "k=2~8 표 완비 · 실루엣 최대 k=2 (0.1689) — 진단: 단일변수와 일치(overdue_count_6m 단일 분할과 ARI 1.000) · 실루엣 비교 후보 [2, 3, 4, 5, 6, 7, 8] → 선택 k=2 (실루엣 0.1689) · 엘보 knee k=4",
     "pass": true,
     "how": "src/cluster.py sweep/choose_k → reports/k_selection.json · figures/01_k_selection.png"
   },
   "G2": {
-    "value": "PC1 17.5% · PC2 17.1% → 2D 34.6% (축 라벨·제목에 각인, 6성분 EVR 막대 병기)",
+    "value": "PC1 21.3% · PC2 21.1% → 2D 42.3% (축 라벨·제목에 각인, 6성분 EVR 막대 병기)",
     "pass": true,
     "how": "scripts/run_all.py::fig_pca — 라벨 문자열이 reports 의 evr 로 포맷됨(tests/test_mission.py 가 소스·값 교차검사)"
   },

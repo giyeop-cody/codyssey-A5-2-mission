@@ -1,0 +1,43 @@
+{
+  "standard_k2": {
+    "silhouette_6d_sample": 0.13736763317853143,
+    "silhouette_2d_sample": 0.01707871629849566,
+    "ari_to_overdue_history_0_vs_1plus": 1.0
+  },
+  "standard_k4": {
+    "silhouette_6d_sample": 0.12681731351966474,
+    "silhouette_2d_sample": 0.05159274878746044,
+    "ari_to_overdue_history_0_vs_1plus": 0.05730176842961013
+  },
+  "robust_k2": {
+    "silhouette_6d_sample": 0.16866974519976874,
+    "silhouette_2d_sample": 0.429757305743952,
+    "ari_to_overdue_history_0_vs_1plus": 1.0
+  },
+  "robust_k4": {
+    "silhouette_6d_sample": 0.14233307389899483,
+    "silhouette_2d_sample": 0.15052495995984252,
+    "ari_to_overdue_history_0_vs_1plus": 0.05566677859613302
+  },
+  "protocol": {
+    "features": [
+      "age",
+      "annual_income",
+      "spending_score",
+      "debt_ratio",
+      "credit_card_count",
+      "overdue_count_6m"
+    ],
+    "excluded_targets": [
+      "credit_score",
+      "is_overdue"
+    ],
+    "csv_sha256": "4ddf83dd154ee23bb2374a2bbc1aa56d537ef7ad5114c2f162078756542fe1a2",
+    "exploratory_policy_revision": true,
+    "reason": "restore taskmap silhouette maximum priority; RobustScaler permitted preprocessing; do not call this an unchanged preregistered protocol",
+    "sample_size": 3000,
+    "seed": 42,
+    "full_selection": "reports/k_selection.json contains full 10000-row silhouette for k=2..8, 10 seed stability fits and 20 bootstrap samples per K",
+    "visual_review": "Both colors occupy distinct bands in canonical 02_pca_clusters.png; centroid of multi-band C1 need not lie on a band. No claim of independent latent personas."
+  }
+}

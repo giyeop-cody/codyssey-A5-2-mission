@@ -38,8 +38,8 @@ def main() -> None:
         sil = {r["k"]: r["silhouette"] for r in rows}
         g["G1"] = {
             "value": (f"k=2~8 표 {'완비' if table_ok else '불완전'} · 실루엣 최대 k={ch['silhouette_best_k']} "
-                      f"({ch['silhouette_best']:.4f}) — R1 로 제외({ks['k2_equivalent_to']['feature']} 단일 분할과 ARI "
-                      f"{ks['k2_equivalent_to']['ari']:.3f}) · R1·R2 통과 후보 {ch['candidates']} → 선택 k={ch['chosen_k']} "
+                      f"({ch['silhouette_best']:.4f}) — 진단: 단일변수와 일치({ks['k2_equivalent_to']['feature']} 단일 분할과 ARI "
+                      f"{ks['k2_equivalent_to']['ari']:.3f}) · 실루엣 비교 후보 {ch['candidates']} → 선택 k={ch['chosen_k']} "
                       f"(실루엣 {sil[ch['chosen_k']]:.4f}) · 엘보 knee k={ch['elbow_knee_k']}"),
             "pass": bool(table_ok and trace_ok and fig_ok),
             "how": "src/cluster.py sweep/choose_k → reports/k_selection.json · figures/01_k_selection.png",

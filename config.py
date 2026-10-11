@@ -35,7 +35,7 @@ SIL_BOOT = 20                    # 실루엣 부트스트랩 반복(표본 3,000
 SIL_BOOT_N = 3000
 SIL_SAMPLE_SCALING = 4000         # 스케일링 비교표(무스케일 거리 계산이 무거워 표본)
 
-# K 선택 규칙(사전 고정 — studylog 08 §2). 결과를 보고 바꾸지 않는다.
+# 과거 추가 규칙의 진단 임계값. 원문 실루엣 우선 정책에 따라 후보 제외에는 쓰지 않는다.
 RULE_SINGLE_FEATURE_ARI = 0.95   # R1: 이 이상이면 '단일 변수 규칙'과 같은 분할 → 후보 제외
 RULE_STABILITY_MIN_ARI = 0.80    # R2: 시드 10개 최적해 대비 ARI 최저값 하한
 
@@ -80,9 +80,8 @@ BUSINESS_FEATURE = "debt_ratio"  # DSR(총부채원리금상환비율) 규제와
 # 규칙: |z| ≥ 0.5 인 차이만 이름에 쓴다. annual_income 은 모든 군집에서 |z| < 0.3 → 이름에 쓰지 않는다.
 # 군집 번호는 cluster.relabel_by_risk(사후 실제 연체율 오름차순)로 고정된다.
 PERSONAS = {
-    0: {"en": "Low-debt stable", "ko": "저부채 안정형", "claims": [("debt_ratio", "<", -0.5)]},
-    1: {"en": "Young high-debt", "ko": "청년 고부채형", "claims": [("age", "<", -0.5), ("debt_ratio", ">", 0.5)]},
-    2: {"en": "Senior high-debt", "ko": "장년 고부채형", "claims": [("age", ">", 0.5), ("debt_ratio", ">", 0.5)]},
-    3: {"en": "Repeat delinquent", "ko": "다회 연체형", "claims": [("overdue_count_6m", ">", 1.0)]},
+    0: {"en": "No recent delinquency", "ko": "최근 연체 없음", "claims": [("overdue_count_6m", "<", -0.5)]},
+    1: {"en": "Recent delinquency", "ko": "최근 연체 경험", "claims": [("overdue_count_6m", ">", 0.5)]},
 }
+
 PERSONA_MIN_ABS_Z = 0.5

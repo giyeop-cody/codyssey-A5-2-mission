@@ -2,14 +2,14 @@
   "rows": [
     {
       "k": 2,
-      "wcss": 52274.24482339003,
-      "wcss_per_n": 5.227424482339003,
-      "silhouette": 0.13750279073472216,
-      "sil_boot_mean": 0.137109040657494,
-      "sil_boot_sd": 0.0018212467522491097,
+      "wcss": 20358.80552109802,
+      "wcss_per_n": 2.035880552109802,
+      "silhouette": 0.16893642392912328,
+      "sil_boot_mean": 0.16854088725129063,
+      "sil_boot_sd": 0.0019307628317247296,
       "sizes": [
-        3931,
-        6069
+        6069,
+        3931
       ],
       "stability_ari_min": 1.0,
       "stability_ari_mean": 1.0,
@@ -18,146 +18,146 @@
     },
     {
       "k": 3,
-      "wcss": 47154.26382438244,
-      "wcss_per_n": 4.715426382438244,
-      "silhouette": 0.12122848477074422,
-      "sil_boot_mean": 0.12062252997773662,
-      "sil_boot_sd": 0.0021533611829377547,
+      "wcss": 18074.63675882346,
+      "wcss_per_n": 1.8074636758823461,
+      "silhouette": 0.13805606251308067,
+      "sil_boot_mean": 0.1388640171981222,
+      "sil_boot_sd": 0.0022581574132642546,
       "sizes": [
-        3211,
-        3868,
-        2921
+        3689,
+        3137,
+        3174
       ],
-      "stability_ari_min": 0.23529248374013825,
-      "stability_ari_mean": 0.9207347900930714,
-      "single_feature_ari_max": 0.34835414829174177,
+      "stability_ari_min": 0.9830911964484995,
+      "stability_ari_mean": 0.9942089357349329,
+      "single_feature_ari_max": 0.4076031603051127,
       "single_feature": "overdue_count_6m"
     },
     {
       "k": 4,
-      "wcss": 43138.25069458079,
-      "wcss_per_n": 4.313825069458079,
-      "silhouette": 0.1290663833051344,
-      "sil_boot_mean": 0.12877438890019632,
-      "sil_boot_sd": 0.0016613780160503768,
+      "wcss": 16449.901150764068,
+      "wcss_per_n": 1.6449901150764068,
+      "silhouette": 0.14217735836089232,
+      "sil_boot_mean": 0.14205753844597208,
+      "sil_boot_sd": 0.002230200467246341,
       "sizes": [
-        3349,
-        963,
-        2962,
-        2726
+        2854,
+        2850,
+        3336,
+        960
       ],
-      "stability_ari_min": 0.9587376696192734,
-      "stability_ari_mean": 0.969016097235652,
-      "single_feature_ari_max": 0.2456297368227849,
-      "single_feature": "debt_ratio"
+      "stability_ari_min": 0.9870631096712582,
+      "stability_ari_mean": 0.9937120805168804,
+      "single_feature_ari_max": 0.2607728740720582,
+      "single_feature": "credit_card_count"
     },
     {
       "k": 5,
-      "wcss": 39827.16243635335,
-      "wcss_per_n": 3.982716243635335,
-      "silhouette": 0.1314583913975521,
-      "sil_boot_mean": 0.13191325720563882,
-      "sil_boot_sd": 0.001748890095564657,
+      "wcss": 15445.560038167081,
+      "wcss_per_n": 1.544556003816708,
+      "silhouette": 0.13169936105943397,
+      "sil_boot_mean": 0.13184113850191242,
+      "sil_boot_sd": 0.0016073906281775744,
       "sizes": [
-        2256,
-        2291,
-        963,
-        2245,
-        2245
+        2207,
+        2331,
+        961,
+        2443,
+        2058
       ],
-      "stability_ari_min": 0.27221039703656674,
-      "stability_ari_mean": 0.8742766478970013,
-      "single_feature_ari_max": 0.17656628182742037,
+      "stability_ari_min": 0.9389824903832295,
+      "stability_ari_mean": 0.9777709013900331,
+      "single_feature_ari_max": 0.19818173579297635,
       "single_feature": "credit_card_count"
     },
     {
       "k": 6,
-      "wcss": 37296.417304386785,
-      "wcss_per_n": 3.7296417304386784,
-      "silhouette": 0.13295816510443606,
-      "sil_boot_mean": 0.1323396130933468,
-      "sil_boot_sd": 0.0019205714471207636,
+      "wcss": 14591.413106168005,
+      "wcss_per_n": 1.4591413106168005,
+      "silhouette": 0.12947427815775583,
+      "sil_boot_mean": 0.1298953723989564,
+      "sil_boot_sd": 0.001991258992437113,
       "sizes": [
-        962,
-        1758,
-        1842,
-        1922,
-        1788,
-        1728
+        1794,
+        1777,
+        1760,
+        954,
+        1958,
+        1757
       ],
-      "stability_ari_min": 0.4658211062195491,
-      "stability_ari_mean": 0.8341665664156996,
-      "single_feature_ari_max": 0.11009994494114102,
+      "stability_ari_min": 0.46133477768702363,
+      "stability_ari_mean": 0.7687719059830873,
+      "single_feature_ari_max": 0.14192593295487013,
       "single_feature": "credit_card_count"
     },
     {
       "k": 7,
-      "wcss": 35262.362681605446,
-      "wcss_per_n": 3.5262362681605444,
-      "silhouette": 0.13200938342171056,
-      "sil_boot_mean": 0.1312040718683731,
-      "sil_boot_sd": 0.0016198383308044237,
+      "wcss": 13892.806330007348,
+      "wcss_per_n": 1.3892806330007348,
+      "silhouette": 0.12816542318380666,
+      "sil_boot_mean": 0.12754485493499748,
+      "sil_boot_sd": 0.0019089648592392273,
       "sizes": [
-        1436,
-        1354,
-        1497,
-        1510,
-        1609,
-        946,
-        1648
+        1277,
+        1502,
+        1485,
+        1533,
+        951,
+        1650,
+        1602
       ],
-      "stability_ari_min": 0.67799608972434,
-      "stability_ari_mean": 0.7750901923131501,
-      "single_feature_ari_max": 0.09209793943538754,
+      "stability_ari_min": 0.5213814100242522,
+      "stability_ari_mean": 0.8435726846231691,
+      "single_feature_ari_max": 0.14270501784800357,
       "single_feature": "credit_card_count"
     },
     {
       "k": 8,
-      "wcss": 33673.87849522141,
-      "wcss_per_n": 3.367387849522141,
-      "silhouette": 0.12802026104061112,
-      "sil_boot_mean": 0.1272117706034564,
-      "sil_boot_sd": 0.0021189057336791664,
+      "wcss": 13307.62959151842,
+      "wcss_per_n": 1.330762959151842,
+      "silhouette": 0.12935780150324025,
+      "sil_boot_mean": 0.12853151125061066,
+      "sil_boot_sd": 0.001732131149683981,
       "sizes": [
-        1370,
-        1297,
-        944,
-        1246,
-        1306,
-        1332,
-        1225,
-        1280
+        1201,
+        1488,
+        1279,
+        1400,
+        1285,
+        1227,
+        1172,
+        948
       ],
-      "stability_ari_min": 0.42417971230118207,
-      "stability_ari_mean": 0.8222089710939651,
-      "single_feature_ari_max": 0.08519051033910768,
+      "stability_ari_min": 0.4565817111829101,
+      "stability_ari_mean": 0.7884281865458693,
+      "single_feature_ari_max": 0.12019973736804779,
       "single_feature": "credit_card_count"
     }
   ],
   "elbow": {
     "wcss": {
-      "1": 60000.00000000025,
-      "2": 52274.24482339003,
-      "3": 47154.26382438244,
-      "4": 43138.25069458079,
-      "5": 39827.16243635335,
-      "6": 37296.417304386785,
-      "7": 35262.362681605446,
-      "8": 33673.87849522141,
-      "9": 32069.60049160944,
-      "10": 30639.320325848912
+      "1": 24314.46511590931,
+      "2": 20358.80552109802,
+      "3": 18074.63675882346,
+      "4": 16449.901150764068,
+      "5": 15445.560038167081,
+      "6": 14591.413106168005,
+      "7": 13892.806330007348,
+      "8": 13307.62959151842,
+      "9": 12782.632549623904,
+      "10": 12333.097700621678
     },
-    "knee_k": 5,
+    "knee_k": 4,
     "kneedle_dist": [
       0.0,
-      0.152,
-      0.2153,
-      0.241,
-      0.2426,
-      0.2177,
-      0.1759,
-      0.1189,
-      0.0624,
+      0.219,
+      0.2986,
+      0.3231,
+      0.2958,
+      0.256,
+      0.2032,
+      0.1409,
+      0.0736,
       0.0
     ]
   },
@@ -176,66 +176,74 @@
       7,
       8,
       9
-    ]
+    ],
+    "selection_policy": "taskmap maximum silhouette; elbow supplementary; ARI diagnostic only",
+    "scaler": "RobustScaler"
   },
   "choice": {
-    "chosen_k": 4,
+    "chosen_k": 2,
     "silhouette_best_k": 2,
-    "silhouette_best": 0.13750279073472216,
-    "chosen_silhouette": 0.1290663833051344,
-    "elbow_knee_k": 5,
-    "elbow_knee_within_1_of_chosen": true,
+    "silhouette_best": 0.16893642392912328,
+    "chosen_silhouette": 0.16893642392912328,
+    "elbow_knee_k": 4,
+    "elbow_knee_within_1_of_chosen": false,
     "candidates": [
-      4
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
     ],
     "trace": [
       {
         "k": 2,
-        "통과": false,
+        "통과": true,
         "사유": [
-          "R1 제외: overdue_count_6m 단일 분할과 ARI 1.000"
+          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
         ]
       },
       {
         "k": 3,
-        "통과": false,
+        "통과": true,
         "사유": [
-          "R2 제외: 시드 ARI 최저 0.235 < 0.8"
+          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
         ]
       },
       {
         "k": 4,
         "통과": true,
         "사유": [
-          "R1·R2 통과"
+          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
         ]
       },
       {
         "k": 5,
-        "통과": false,
+        "통과": true,
         "사유": [
-          "R2 제외: 시드 ARI 최저 0.272 < 0.8"
+          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
         ]
       },
       {
         "k": 6,
-        "통과": false,
+        "통과": true,
         "사유": [
-          "R2 제외: 시드 ARI 최저 0.466 < 0.8"
+          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
         ]
       },
       {
         "k": 7,
-        "통과": false,
+        "통과": true,
         "사유": [
-          "R2 제외: 시드 ARI 최저 0.678 < 0.8"
+          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
         ]
       },
       {
         "k": 8,
-        "통과": false,
+        "통과": true,
         "사유": [
-          "R2 제외: 시드 ARI 최저 0.424 < 0.8"
+          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
         ]
       }
     ]
@@ -246,15 +254,13 @@
   },
   "scaling_compare": {
     "none": {
-      "silhouette_sample": 0.5291660493320022,
+      "silhouette_sample": 0.5585065113506641,
       "sizes": [
-        3119,
-        2011,
-        1578,
-        3292
+        5262,
+        4738
       ],
       "dominant_feature": "annual_income",
-      "dominant_ari": 0.952569920854005,
+      "dominant_ari": 0.9968022163942973,
       "feature_std": {
         "age": 14.342771832529442,
         "annual_income": 1934.3612056155155,
@@ -265,34 +271,30 @@
       }
     },
     "standard": {
-      "silhouette_sample": 0.12783571992381546,
+      "silhouette_sample": 0.1365061332947571,
       "sizes": [
-        3349,
-        963,
-        2962,
-        2726
+        3931,
+        6069
       ],
-      "dominant_feature": "debt_ratio",
-      "dominant_ari": 0.2456297368227849,
+      "dominant_feature": "overdue_count_6m",
+      "dominant_ari": 1.0,
       "feature_std": {
-        "age": 1.0000000000000002,
+        "age": 1.0,
         "annual_income": 0.9999999999999999,
         "spending_score": 1.0,
-        "debt_ratio": 1.0,
-        "credit_card_count": 1.0,
+        "debt_ratio": 0.9999999999999999,
+        "credit_card_count": 1.0000000000000002,
         "overdue_count_6m": 1.0
       }
     },
     "robust": {
-      "silhouette_sample": 0.14248229887733427,
+      "silhouette_sample": 0.16777930439455796,
       "sizes": [
-        2854,
-        2850,
-        3336,
-        960
+        6069,
+        3931
       ],
-      "dominant_feature": "credit_card_count",
-      "dominant_ari": 0.2607728740720582,
+      "dominant_feature": "overdue_count_6m",
+      "dominant_ari": 1.0,
       "feature_std": {
         "age": 0.5737108733011778,
         "annual_income": 0.7179590630474215,

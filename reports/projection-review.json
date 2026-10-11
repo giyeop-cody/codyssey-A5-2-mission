@@ -1,40 +1,24 @@
 {
-  "chosen_k": 4,
-  "evr_2d": 0.34607587381966576,
-  "evr_3d": 0.5128925007011579,
+  "chosen_k": 2,
+  "evr_2d": 0.42310949069668685,
+  "evr_3d": 0.5931536658462164,
   "profiles": {
     "0": {
-      "age": 0.09633355339574748,
-      "annual_income": -0.019567819708594048,
-      "spending_score": 0.16080317944424047,
-      "debt_ratio": -1.043457227449772,
-      "credit_card_count": 0.06356296587252501,
-      "overdue_count_6m": -0.27311927340068304
+      "age": -0.02002965892239246,
+      "annual_income": 0.010446932131039017,
+      "spending_score": -0.010495963091118811,
+      "debt_ratio": -0.023947932114022095,
+      "credit_card_count": -0.0003707365299060801,
+      "overdue_count_6m": 0.0
     },
     "1": {
-      "age": 0.017633451041014776,
-      "annual_income": -0.002047891724563077,
-      "spending_score": 0.031213111812955507,
-      "debt_ratio": -0.04181097927196462,
-      "credit_card_count": -0.031672730482199964,
-      "overdue_count_6m": 2.3284611445665893
-    },
-    "2": {
-      "age": -0.9495880531031019,
-      "annual_income": 0.12480311865889598,
-      "spending_score": -0.15556055939354738,
-      "debt_ratio": 0.5579724713707407,
-      "credit_card_count": -0.04025615514795297,
-      "overdue_count_6m": -0.2395406206327485
-    },
-    "3": {
-      "age": 0.9072185361762791,
-      "annual_income": -0.11084449359237565,
-      "spending_score": -0.03955161324686428,
-      "debt_ratio": 0.6904210445957596,
-      "credit_card_count": -0.02315950172578762,
-      "overdue_count_6m": -0.22674699827018455
+      "age": -0.0077028745866191805,
+      "annual_income": 0.023131787555429502,
+      "spending_score": 0.00980412108878146,
+      "debt_ratio": -0.007234800305265856,
+      "credit_card_count": 0.012083439328415161,
+      "overdue_count_6m": 1.2872042737216993
     }
   },
-  "policy": "Do not change data or select a projection to claim false separation. 2D overlap remains an observation; 3D and profiles are supplementary."
+  "policy": "Do not change data or select a projection to claim false separation. PCA is fitted to all six robust-scaled inputs. Separation is measured, not inferred from colors; 3D and profiles are supplementary."
 }
