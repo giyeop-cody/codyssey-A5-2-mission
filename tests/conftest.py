@@ -28,6 +28,8 @@ def ensure_inputs():
     - bootstrap 을 test_self_check 안에만 두면 gate 테스트는 그걸 모른다(2026-09-16: 클론에서 4→5 failed).
       그래서 **conftest 의 autouse** 로 둔다.
     """
+    from scripts.restore_original_input import restore
+    restore()
     have_data_gen = (ROOT / "src" / "data_gen.py").exists()
     have_run_all = (ROOT / "scripts" / "run_all.py").exists()
     if not (have_data_gen or have_run_all):

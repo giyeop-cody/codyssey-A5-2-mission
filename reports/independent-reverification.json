@@ -18,5 +18,65 @@
   "verification_scope": "28 tests 통과(AppTest 포함). 원문에 없는 R1 단일변수 탈락 규칙을 제거하고 원문 실루엣 최대 우선을 복원했다. 원본6입력/타깃 제외/CSV SHA를 유지하며 허용된 RobustScaler를 채택했다. 전체K2..8 스윕 최대K2, silhouette0.168936, EVR2D42.3%. 독립표본 PCA 실루엣 .429757(기존Standard/K4 .051593), 실제 그림 두 색의 띠 구분을 확인했다. 전체GridSearch/SHAP/대표 사례/대시보드/알고리즘 비교를 재계산했고SHAP0.46/0.52 rng API 차이도 처리했다. 이 변경은 탐색 후 정책 개선이며 불변 사전등록 실험이라고 부르지 않는다.",
   "all_requirements_certified": false,
   "remaining": [],
-  "verification_scope_complete": true
+  "verification_scope_complete": true,
+  "current_platform_tests": {
+    "mission": "A5-2",
+    "exit_code": 0,
+    "summary": [
+      "    return fn(self, *args, **kwargs)",
+      "",
+      "tests/test_mission.py: 16 warnings",
+      "  C:\\Users\\rlduq\\Downloads\\Codyssey\\.venv-verification\\Lib\\site-packages\\matplotlib\\_mathtext.py:2178: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'",
+      "    ParserElement.resetCache()",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "28 passed, 1153 warnings in 26.95s"
+    ],
+    "counts": {
+      "passed": 28
+    },
+    "date": "2026-10-12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "scope": "Current platform pytest only; archived training and GUI evidence is separate."
+  },
+  "publication_review": {
+    "date": "2026-10-12",
+    "artifact_review_passed": true,
+    "blocking_issues": [],
+    "documented_limits": [],
+    "test_counts": {
+      "passed": 28
+    },
+    "gate_commands": [
+      {
+        "mission": "A5-2",
+        "command": "scripts/check_mission.py",
+        "exit_code": 0,
+        "log": "reports\\current-verification\\A5-2-check_mission-gate.log",
+        "summary": [
+          "PASS L114 군집별 마케팅/리스크 전략",
+          "PASS L120~126 권장 7섹션",
+          "PASS 보너스1 Streamlit app.py",
+          "PASS 보너스2 DBSCAN/계층 비교",
+          "",
+          "원문 조항 33/33 PASS · 보너스 2/2"
+        ]
+      },
+      {
+        "mission": "A5-2",
+        "command": "scripts/cross_check_readme.py",
+        "exit_code": 0,
+        "log": "reports\\current-verification\\A5-2-cross_check_readme-gate.log",
+        "summary": [
+          "  ✓ 효율성 오차",
+          "  ✓ 거절 풀",
+          "  ✓ C0 실제 연체율",
+          "  ✓ C0 인원",
+          "  ✓ C1 실제 연체율",
+          "  ✓ C1 인원"
+        ]
+      }
+    ],
+    "scope": "Implementation, retained artifact integrity and original-question coverage; not a personal-ability certification or a new full training run."
+  }
 }
