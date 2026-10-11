@@ -21,6 +21,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import config as C  # noqa: E402
+from src import ceiling as CE  # noqa: E402
 from src import cluster as CL  # noqa: E402
 from src import model as M  # noqa: E402
 from src import xai as XA  # noqa: E402
@@ -230,13 +231,15 @@ def main(run_grid: bool = True) -> None:
              for name in ("reject", "approve", "false_negative") if sel[name] is not None}
     reps = {c: XA.case_record(i, Xte, sv1, base1, p, y, cl_te) for c, i in sel["cluster_rep"].items()}
     # 사후 감사(모델 입력 아님): 라벨 생성 규칙(원문 생성기)과 사례를 대조 — '모델이 틀렸나, 라벨이 잡음인가'
-    label_thr = float(df["credit_score"].quantile(0.15))
+    label_thr = CE.label_threshold(df)
     for rec in list(cases.values()) + list(reps.values()):
-        r0 = df.loc[rec["csv_row"]]
-        expected = 300 + r0["annual_income"] / 100 * 3 - r0["overdue_count_6m"] * 50 - r0["debt_ratio"] * 100
-        rec["post_hoc_audit"] = {"credit_score_actual": float(r0["credit_score"]), "label_threshold_q15": label_thr,
+        r0 = df.loc[[rec["csv_row"]]]
+        expected = float(CE.mu(r0).iloc[0])
+        rec["post_hoc_audit"] = {"credit_score_actual": float(r0["credit_score"].iloc[0]), "label_threshold_q15": label_thr,
                                  "score_without_noise": float(round(expected, 2)),
-                                 "below_threshold": bool(r0["credit_score"] < label_thr)}
+                                 "below_threshold": bool(r0["credit_score"].iloc[0] < label_thr),
+                                 "p_star_true_risk": float(CE.p_star(r0, label_thr)[0])}
+    write_json("label_ceiling.json", CE.analyze(df, Xte, yte, p))
 
     top2 = glob["shap_rank"][:2]
     dep_feats = top2 + ([C.BUSINESS_FEATURE] if C.BUSINESS_FEATURE not in top2 else [glob["shap_rank"][2]])
