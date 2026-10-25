@@ -1,0 +1,22 @@
+{
+  "mission": "A5-2",
+  "source": {
+    "taskmap_commit": "e032f3468fab2ee1922e7219f8864a3f8c5c1150",
+    "evalmap_commit": "f1bafa175c06d0f1e7bc34ba3de99db3d5cf18f6",
+    "task_sha256": "ff047b7938d0f1b3ad8b0e52cba3813899219720297b57a00b5697ca7355469c",
+    "evaluation_sha256": "4dc19ccf313a5e87a7910ba65ec88b51b26240d5c87c6482cc009224b82ad439"
+  },
+  "exact_question_count": 18,
+  "tests": {
+    "mission": "A5-2",
+    "command": "python -m pytest -q",
+    "exit_code": 0,
+    "summary": [
+      "28 passed, 1153 warnings in 12.10s"
+    ]
+  },
+  "verification_scope": "28 tests 통과(AppTest 포함). 원문에 없는 R1 단일변수 탈락 규칙을 제거하고 원문 실루엣 최대 우선을 복원했다. 원본6입력/타깃 제외/CSV SHA를 유지하며 허용된 RobustScaler를 채택했다. 전체K2..8 스윕 최대K2, silhouette0.168936, EVR2D42.3%. 독립표본 PCA 실루엣 .429757(기존Standard/K4 .051593), 실제 그림 두 색의 띠 구분을 확인했다. 전체GridSearch/SHAP/대표 사례/대시보드/알고리즘 비교를 재계산했고SHAP0.46/0.52 rng API 차이도 처리했다. 이 변경은 탐색 후 정책 개선이며 불변 사전등록 실험이라고 부르지 않는다.",
+  "all_requirements_certified": false,
+  "remaining": [],
+  "verification_scope_complete": true
+}

@@ -8,7 +8,7 @@
     "resid_std": 29.665018575483607,
     "share_y1_below_T": 0.8038821954484605,
     "share_y1_at_or_above_T": 0.0,
-    "oracle_mean_all": 0.1177682951526997,
+    "oracle_mean_all": 0.11776829515269971,
     "actual_rate_all": 0.1201
   },
   "test_n": 2000,
@@ -103,5 +103,5 @@
       "actual_rate": 0.7586206896551724
     }
   ],
-  "corr_rf_oracle": 0.9684358617676327
+  "corr_rf_oracle": 0.9684358617676326
 }

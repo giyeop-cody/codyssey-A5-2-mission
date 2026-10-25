@@ -63,12 +63,12 @@ def fig_k_selection(sw, choice, plt):
     ax.plot(ks, sf, "^-", color="#6a4c93", label="R1 max ARI vs single-feature split")
     ax.axhline(C.RULE_STABILITY_MIN_ARI, color="#2a9d8f", ls=":", lw=1)
     ax.axhline(C.RULE_SINGLE_FEATURE_ARI, color="#6a4c93", ls=":", lw=1)
-    ax.set(title="Pre-registered filters R1/R2", xlabel="k", ylabel="ARI", ylim=(-0.05, 1.08))
+    ax.set(title="Single-feature agreement and seed stability diagnostics", xlabel="k", ylabel="ARI", ylim=(-0.05, 1.08))
     ax.legend(fontsize=8, loc="center right")
     for a in axes:
         a.axvspan(choice["chosen_k"] - 0.35, choice["chosen_k"] + 0.35, color="gold", alpha=0.25)
-    fig.suptitle(f"K selection — chosen k={choice['chosen_k']} (only k passing R1 & R2; highest silhouette among "
-                 f"candidates {choice['candidates']}). Silhouette-max k={choice['silhouette_best_k']} is excluded by R1.",
+    fig.suptitle(f"K selection — chosen k={choice['chosen_k']} (highest silhouette among "
+                 f"candidates {choice['candidates']}). Silhouette-max k={choice['silhouette_best_k']} is retained per task policy.",
                  fontsize=10)
     fig.tight_layout()
     fig.savefig(FIGURES / "01_k_selection.png", bbox_inches="tight")
@@ -90,7 +90,7 @@ def fig_pca(pca, labels, centroids_s, plt):
                     bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=PALETTE[c], alpha=0.9))
     ax.set_xlabel(f"PC1 ({evr[0]*100:.1f}% of variance)")
     ax.set_ylabel(f"PC2 ({evr[1]*100:.1f}% of variance)")
-    ax.set_title(f"K-Means k={len(np.unique(labels))} on 6 standardized features, projected by PCA — "
+    ax.set_title(f"K-Means k={len(np.unique(labels))} on 6 robust-scaled features, projected by PCA — "
                  f"2D keeps only {pca['evr_2d_sum']*100:.1f}% of variance", fontsize=10)
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], ls="", marker="o", ms=7, color=PALETTE[c], label=f"{persona_name(c)} (n={(labels == c).sum():,})")
@@ -182,7 +182,7 @@ def main(run_grid: bool = True) -> None:
 
     write_json("k_selection.json", {"rows": sw["rows"], "elbow": {"wcss": sw["wcss_all"], "knee_k": sw["knee"],
                                                                   "kneedle_dist": sw["knee_dist"]},
-                                    "rules": {"R1_single_feature_ari": C.RULE_SINGLE_FEATURE_ARI,
+                                    "rules": {"selection_policy": "taskmap: maximum silhouette, elbow supplementary; ARI diagnostic only", "scaler": "RobustScaler", "R1_single_feature_ari": C.RULE_SINGLE_FEATURE_ARI,
                                               "R2_stability_min_ari": C.RULE_STABILITY_MIN_ARI,
                                               "n_init": C.N_INIT, "seeds": C.STABILITY_SEEDS},
                                     "choice": choice, "k2_equivalent_to": {"feature": k2["single_feature"],

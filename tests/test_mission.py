@@ -75,11 +75,11 @@ def test_규칙을_다시_적용하면_같은_k():
     assert again["chosen_k"] == len(C.PERSONAS), "페르소나 정의 수와 선택 k 가 다르다"
 
 
-def test_통과_후보가_없으면_규칙을_바꾸지_않고_실패한다():
+def test_단일변수_분할도_원문_실루엣_최댓값을_선택한다():
     from src.cluster import choose_k
-    rows = [{"k": 2, "single_feature_ari_max": 1.0, "single_feature": "x", "stability_ari_min": 1.0, "silhouette": .2}]
-    with pytest.raises(RuntimeError):
-        choose_k({"rows": rows, "knee": 2})
+    rows = [{"k": 2, "single_feature_ari_max": 1.0, "single_feature": "x", "stability_ari_min": 1.0, "silhouette": .2},
+            {"k": 3, "single_feature_ari_max": .4, "single_feature": "x", "stability_ari_min": .9, "silhouette": .1}]
+    assert choose_k({"rows": rows, "knee": 3})["chosen_k"] == 2
 
 
 def test_실루엣_1위를_버린_이유가_수치로_남아있다():

@@ -160,7 +160,19 @@ def _expl(i, sv1, base1, X):
 def plot_summary(sv1, X, path):
     import matplotlib.pyplot as plt
     plt.figure()
-    shap.summary_plot(sv1, X, feature_names=list(FEATURES), show=False, plot_size=(8, 4.8), rng=np.random.default_rng(0))
+    import inspect
+    kwargs = {}
+    if "rng" in inspect.signature(shap.summary_plot).parameters:
+        kwargs["rng"] = np.random.default_rng(0)
+    else:
+        # SHAP 0.46 uses NumPy global RNG. Restore caller state after plotting.
+        rng_state = np.random.get_state()
+        np.random.seed(0)
+    try:
+        shap.summary_plot(sv1, X, feature_names=list(FEATURES), show=False, plot_size=(8, 4.8), **kwargs)
+    finally:
+        if not kwargs:
+            np.random.set_state(rng_state)
     ax = plt.gca()
     ax.set_xlabel("SHAP value (prob. units of P(overdue); + pushes toward REJECT)", fontsize=10)
     plt.title(f"Global: SHAP summary (beeswarm) — A5-1 RF, test n={len(X)}", fontsize=11)

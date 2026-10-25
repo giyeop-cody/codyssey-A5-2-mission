@@ -1,6 +1,6 @@
 """고객 군집화(원문 최종결과물 1 · 기능요구 2).
 
-입력 = 6피처(타깃 2열 제외) → StandardScaler → K-Means(k=2~8) 스윕 → 사전 고정 규칙 R1~R5 로 K 선택
+입력 = 6피처(타깃 2열 제외) → RobustScaler → K-Means(k=2~8) 스윕 → 실루엣 우선 원문 정책으로 K 선택
 → PCA 2D(EVR 각인) → 군집 통계·페르소나 근거표.
 """
 from __future__ import annotations
@@ -28,8 +28,9 @@ def cluster_input(df: pd.DataFrame) -> pd.DataFrame:
     return X
 
 
-def fit_scaler(X: pd.DataFrame) -> StandardScaler:
-    return StandardScaler().fit(X)
+def fit_scaler(X: pd.DataFrame) -> RobustScaler:
+    """중앙값/IQR 스케일링: 원본과 6개 입력을 유지하고 이상치 영향을 줄인다."""
+    return RobustScaler().fit(X)
 
 
 def kmeans_1d(x: np.ndarray, k: int) -> np.ndarray:
@@ -101,23 +102,16 @@ def sweep(Xs: np.ndarray) -> dict:
 
 
 def choose_k(sw: dict) -> dict:
-    """사전 고정 규칙 R1~R4 를 기계적으로 적용(R5 해석가능성은 리포트에서 사람이 검토)."""
+    """원문 실루엣 최대값 우선. 추가 ARI 조건은 후보 탈락에 쓰지 않는다."""
     rows = sw["rows"]
     sil_best = max(rows, key=lambda r: r["silhouette"])
-    trace = []
-    cand = []
-    for r in rows:
-        why = []
-        if r["single_feature_ari_max"] >= RULE_SINGLE_FEATURE_ARI:
-            why.append(f"R1 제외: {r['single_feature']} 단일 분할과 ARI {r['single_feature_ari_max']:.3f}")
-        if r["stability_ari_min"] < RULE_STABILITY_MIN_ARI:
-            why.append(f"R2 제외: 시드 ARI 최저 {r['stability_ari_min']:.3f} < {RULE_STABILITY_MIN_ARI}")
-        trace.append({"k": r["k"], "통과": not why, "사유": why or ["R1·R2 통과"]})
-        if not why:
-            cand.append(r)
-    if not cand:
-        raise RuntimeError("R1·R2 를 통과한 k 가 없다 — 규칙을 바꾸지 말고 '구조 없음'을 결론으로 보고할 것")
-    chosen = max(cand, key=lambda r: r["silhouette"])
+    # 원문은 실루엣 최댓값을 우선한다. 단일 변수와의 일치는 해석할
+    # 특성이지 후보 탈락 조건이 아니다. 추가했던 R1/R2는 진단으로만 남긴다.
+    chosen = sil_best
+    cand = rows
+    trace = [{"k": r["k"], "통과": True,
+              "사유": ["원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"]}
+             for r in rows]
     return {
         "chosen_k": chosen["k"],
         "silhouette_best_k": sil_best["k"],
