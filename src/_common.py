@@ -25,10 +25,8 @@ def ensure_data() -> pd.DataFrame:
 
     전처리·컬럼 추가는 여기서 하지 않는다(원문 L95~98 데이터 사용 정책). 읽기만 한다.
     """
-    if not DATA_CSV.exists():
-        DATA_CSV.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([sys.executable, str(ROOT / "data_gen.py")], cwd=str(DATA_CSV.parent),
-                       check=True, capture_output=True, text=True)
+    from scripts.restore_original_input import restore
+    restore()
     return pd.read_csv(DATA_CSV)
 
 
