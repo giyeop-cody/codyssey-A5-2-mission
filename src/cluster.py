@@ -1,6 +1,6 @@
 """고객 군집화(원문 최종결과물 1 · 기능요구 2).
 
-입력 = 6피처(타깃 2열 제외) → RobustScaler → K-Means(k=2~8) 스윕 → 실루엣 우선 원문 정책으로 K 선택
+입력 = 6피처(타깃 2열 제외) → RobustScaler → K-Means(k=2~8) 스윕 → 원문 K 결정 가이드(실루엣 우선·엘보 보조·해석 가능성)로 K 선택
 → PCA 2D(EVR 각인) → 군집 통계·페르소나 근거표.
 """
 from __future__ import annotations
@@ -15,13 +15,13 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.preprocessing import RobustScaler, StandardScaler
 
-from config import (ELBOW_RANGE, FEATURES, K_RANGE, N_INIT, RULE_SINGLE_FEATURE_ARI,
+from config import (ELBOW_RANGE, ELBOW_TOLERANCE, FEATURES, K_RANGE, K_SHORTLIST, N_INIT, RULE_SINGLE_FEATURE_ARI,
                     RULE_STABILITY_MIN_ARI, SEED, SIL_BOOT, SIL_BOOT_N, SIL_SAMPLE_SCALING, STABILITY_SEEDS,
                     TARGETS)
 
 
 def cluster_input(df: pd.DataFrame) -> pd.DataFrame:
-    """군집화 입력: 6피처만. 타깃이 섞이면 즉시 실패(원문 L94)."""
+    """군집화 입력: 6피처만. 타깃이 섞이면 즉시 실패(원문 L92)."""
     X = df[FEATURES].copy()
     assert not set(TARGETS) & set(X.columns), "타깃이 군집 입력에 섞였다"
     assert X.isna().sum().sum() == 0, "결측이 있다 — 대치 정책을 먼저 정해야 한다"
@@ -102,24 +102,51 @@ def sweep(Xs: np.ndarray) -> dict:
 
 
 def choose_k(sw: dict) -> dict:
-    """원문 실루엣 최대값 우선. 추가 ARI 조건은 후보 탈락에 쓰지 않는다."""
+    """원문 4-2 'K 결정 가이드'를 3단계 규칙으로 옮긴다(상수는 config.py).
+
+    ① Silhouette 우선 — 실루엣 상위 K_SHORTLIST 개만 후보
+    ② Elbow 보조     — knee 와 ±ELBOW_TOLERANCE 이내
+    ③ 해석 가능성    — 단일 변수 분할과 같지 않음(ARI < RULE_SINGLE_FEATURE_ARI) · 시드 안정(최저 ARI ≥ RULE_STABILITY_MIN_ARI)
+    후보 안에서 ①②③ 모두 통과한 실루엣 최상위를 고른다. 없으면 ①③, 그래도 없으면 실루엣 최댓값.
+    """
     rows = sw["rows"]
-    sil_best = max(rows, key=lambda r: r["silhouette"])
-    # 원문은 실루엣 최댓값을 우선한다. 단일 변수와의 일치는 해석할
-    # 특성이지 후보 탈락 조건이 아니다. 추가했던 R1/R2는 진단으로만 남긴다.
-    chosen = sil_best
-    cand = rows
-    trace = [{"k": r["k"], "통과": True,
-              "사유": ["원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"]}
-             for r in rows]
+    knee = sw["knee"]
+    ranked = sorted(rows, key=lambda r: -r["silhouette"])
+    rank = {r["k"]: i + 1 for i, r in enumerate(ranked)}
+    sil_best = ranked[0]
+    trace = []
+    for r in rows:
+        s1 = rank[r["k"]] <= K_SHORTLIST
+        s2 = abs(r["k"] - knee) <= ELBOW_TOLERANCE
+        s3a = r["single_feature_ari_max"] < RULE_SINGLE_FEATURE_ARI
+        s3b = r["stability_ari_min"] >= RULE_STABILITY_MIN_ARI
+        why = [f"S1 실루엣 {rank[r['k']]}위({r['silhouette']:.4f}) — 상위 {K_SHORTLIST} {'이내' if s1 else '밖'}",
+               f"S2 엘보 knee={knee} 와 차이 {abs(r['k'] - knee)} — {'일치' if s2 else '불일치'}(±{ELBOW_TOLERANCE})",
+               f"S3a 단일변수({r['single_feature']}) 분할과 ARI {r['single_feature_ari_max']:.3f} — "
+               f"{'새 정보 있음' if s3a else '피처 1개 구간 나누기와 같음(페르소나 불가)'}",
+               f"S3b 시드 안정성 최저 ARI {r['stability_ari_min']:.3f} — {'안정' if s3b else '불안정'}"]
+        trace.append({"k": r["k"], "silhouette_rank": rank[r["k"]], "S1": s1, "S2": s2, "S3": bool(s3a and s3b),
+                      "통과": bool(s1 and s2 and s3a and s3b), "사유": why})
+    t_by_k = {t["k"]: t for t in trace}
+    short = [r for r in ranked if t_by_k[r["k"]]["S1"]]
+    for tier, ok in (("S1+S2+S3", lambda t: t["S1"] and t["S2"] and t["S3"]),
+                     ("S1+S3", lambda t: t["S1"] and t["S3"])):
+        pick = [r for r in short if ok(t_by_k[r["k"]])]
+        if pick:
+            chosen, tier_used = pick[0], tier
+            break
+    else:
+        chosen, tier_used = sil_best, "S1 only (silhouette max fallback)"
     return {
         "chosen_k": chosen["k"],
+        "rule_tier": tier_used,
         "silhouette_best_k": sil_best["k"],
         "silhouette_best": sil_best["silhouette"],
         "chosen_silhouette": chosen["silhouette"],
-        "elbow_knee_k": sw["knee"],
-        "elbow_knee_within_1_of_chosen": abs(sw["knee"] - chosen["k"]) <= 1,   # 이름에 규칙을 박는다(knee=5 ≠ 4 인데 "agrees" 로 읽히던 문제)
-        "candidates": [r["k"] for r in cand],
+        "chosen_silhouette_rank": rank[chosen["k"]],
+        "elbow_knee_k": knee,
+        "elbow_knee_within_1_of_chosen": abs(knee - chosen["k"]) <= ELBOW_TOLERANCE,
+        "candidates": [r["k"] for r in short],
         "trace": trace,
     }
 

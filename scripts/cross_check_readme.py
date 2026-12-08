@@ -17,7 +17,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-ALLOW = {"3.13", "1.6.1", "0.52.0", "1.30"}   # 환경 버전 표기(측정값 아님)
+ALLOW = {"3.10", "3.13", "1.30"}   # 환경 버전 표기(측정값 아님)
 
 
 def walk(o, out):

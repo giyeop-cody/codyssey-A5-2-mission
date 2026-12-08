@@ -1,20 +1,24 @@
 {
   "kmeans": {
-    "silhouette": 0.16893642392912328,
+    "silhouette": 0.14217735836089232,
     "sizes": [
-      6069,
-      3931
+      2854,
+      2850,
+      3336,
+      960
     ],
-    "ari_vs_overdue_level": 0.8860185193572085
+    "ari_vs_overdue_level": 0.12500557652027103
   },
   "agglomerative_ward": {
-    "silhouette": 0.15942875368877094,
+    "silhouette": 0.07172470246668312,
     "sizes": [
-      7533,
-      2467
+      2467,
+      3838,
+      2029,
+      1666
     ],
-    "ari_vs_kmeans": 0.4941618189792275,
-    "ari_vs_overdue_level": 0.5039376535647287
+    "ari_vs_kmeans": 0.19255271538214164,
+    "ari_vs_overdue_level": 0.21889519811689123
   },
   "dbscan": [
     {
@@ -25,7 +29,7 @@
       "noise_share": 0.2358,
       "silhouette_non_noise": -0.10082550774991118,
       "largest_cluster_share": 0.5645,
-      "ari_vs_kmeans": 0.7165917097042169,
+      "ari_vs_kmeans": 0.08973794919345018,
       "ari_vs_overdue_level": 0.7503296629581722
     },
     {
@@ -36,7 +40,7 @@
       "noise_share": 0.1144,
       "silhouette_non_noise": -0.0021701626974399675,
       "largest_cluster_share": 0.5978,
-      "ari_vs_kmeans": 0.8381603058600413,
+      "ari_vs_kmeans": 0.11196224980042269,
       "ari_vs_overdue_level": 0.9368519916667785
     },
     {
@@ -47,7 +51,7 @@
       "noise_share": 0.0361,
       "silhouette_non_noise": 0.12366724069845283,
       "largest_cluster_share": 0.6052,
-      "ari_vs_kmeans": 0.870053343396475,
+      "ari_vs_kmeans": 0.11316452589784609,
       "ari_vs_overdue_level": 0.9829278014380539
     },
     {
@@ -58,7 +62,7 @@
       "noise_share": 0.0201,
       "silhouette_non_noise": 0.12655857809650206,
       "largest_cluster_share": 0.6063,
-      "ari_vs_kmeans": 0.877894528395297,
+      "ari_vs_kmeans": 0.11682840669720847,
       "ari_vs_overdue_level": 0.9916415988138398
     }
   ],

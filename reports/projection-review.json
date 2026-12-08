@@ -1,24 +1,40 @@
 {
-  "chosen_k": 2,
-  "evr_2d": 0.42310949069668685,
-  "evr_3d": 0.5931536658462164,
+  "chosen_k": 4,
+  "evr_2d": 0.4231094906966869,
+  "evr_3d": 0.5931536658462166,
   "profiles": {
     "0": {
-      "age": -0.02002965892239246,
-      "annual_income": 0.010446932131039017,
-      "spending_score": -0.010495963091118811,
-      "debt_ratio": -0.023947932114022095,
-      "credit_card_count": -0.0003707365299060801,
-      "overdue_count_6m": 0.0
+      "age": -0.0321793973370708,
+      "annual_income": 0.8222124786369579,
+      "spending_score": -0.007701471618780672,
+      "debt_ratio": -0.025213735108619486,
+      "credit_card_count": 0.06298177995795375,
+      "overdue_count_6m": 0.33847231955150664
     },
     "1": {
-      "age": -0.0077028745866191805,
-      "annual_income": 0.023131787555429502,
-      "spending_score": 0.00980412108878146,
-      "debt_ratio": -0.007234800305265856,
-      "credit_card_count": 0.012083439328415161,
-      "overdue_count_6m": 1.2872042737216993
+      "age": -0.012729824561403506,
+      "annual_income": -0.3154145361548059,
+      "spending_score": -0.010968421052631579,
+      "debt_ratio": 0.0023368421052631393,
+      "credit_card_count": -0.6610526315789473,
+      "overdue_count_6m": 0.3154385964912281
+    },
+    "2": {
+      "age": -0.005911270983213425,
+      "annual_income": -0.3898457924761599,
+      "spending_score": 0.003285371702637892,
+      "debt_ratio": -0.020191846522781803,
+      "credit_card_count": 0.5293015587529976,
+      "overdue_count_6m": 0.33243405275779375
+    },
+    "3": {
+      "age": -0.004166666666666669,
+      "annual_income": 0.007495901766106842,
+      "spending_score": 0.017833333333333305,
+      "debt_ratio": -0.04283333333333337,
+      "credit_card_count": -0.016927083333333332,
+      "overdue_count_6m": 2.1729166666666666
     }
   },
-  "policy": "Do not change data or select a projection to claim false separation. PCA is fitted to all six robust-scaled inputs. Separation is measured, not inferred from colors; 3D and profiles are supplementary."
+  "policy": "Data and clustering inputs are unchanged. PCA is fitted to all six robust-scaled inputs; 3D and profile plots are supplementary views of the same labels."
 }

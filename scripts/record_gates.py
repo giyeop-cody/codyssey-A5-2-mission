@@ -1,7 +1,7 @@
 """reports/*.json → reports/gates.json. 게이트 통과는 사람이 선언하지 않고 여기서 계산한다.
 
 게이트 정의 = docs/learning-map.md (허브 발췌) 와 1:1:
-  G1 K 결정      — k=2~8 WCSS+실루엣+크기 표 + 선택 근거(규칙 추적)
+  G1 K 결정      — k=2~8 WCSS+실루엣+크기 표 + 선택 근거(실루엣 우선·엘보 보조·해석 가능성 규칙 추적)
   G2 차원 축소   — PCA 산점도에 설명분산(EVR) 각인
   G3 해석 정확성 — SHAP 재현 오차 |base+Σφ−p̂| ≤ 1e-6
 
@@ -38,11 +38,12 @@ def main() -> None:
         sil = {r["k"]: r["silhouette"] for r in rows}
         g["G1"] = {
             "value": (f"k=2~8 표 {'완비' if table_ok else '불완전'} · 실루엣 최대 k={ch['silhouette_best_k']} "
-                      f"({ch['silhouette_best']:.4f}) — 진단: 단일변수와 일치({ks['k2_equivalent_to']['feature']} 단일 분할과 ARI "
-                      f"{ks['k2_equivalent_to']['ari']:.3f}) · 실루엣 비교 후보 {ch['candidates']} → 선택 k={ch['chosen_k']} "
-                      f"(실루엣 {sil[ch['chosen_k']]:.4f}) · 엘보 knee k={ch['elbow_knee_k']}"),
+                      f"({ch['silhouette_best']:.4f}) = {ks['silhouette_best_equivalent_to']['feature']} 단일 분할(ARI "
+                      f"{ks['silhouette_best_equivalent_to']['ari']:.3f}) → 해석 가능성(S3) 탈락 · 실루엣 상위 후보 {ch['candidates']} "
+                      f"→ 선택 k={ch['chosen_k']} (실루엣 {sil[ch['chosen_k']]:.4f}, {ch['chosen_silhouette_rank']}위) · "
+                      f"엘보 knee k={ch['elbow_knee_k']} · 규칙 {ch['rule_tier']}"),
             "pass": bool(table_ok and trace_ok and fig_ok),
-            "how": "src/cluster.py sweep/choose_k → reports/k_selection.json · figures/01_k_selection.png",
+            "how": "analysis_clustering.py → src/cluster.py sweep/choose_k → reports/k_selection.json · figures/01_k_selection.png",
         }
 
     if cl is None:
