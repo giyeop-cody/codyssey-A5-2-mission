@@ -25,7 +25,7 @@ def rj(n):
     return json.loads((REP / n).read_text(encoding="utf-8"))
 
 
-# ── 데이터 정책(원문 L93~97) ─────────────────────────────────────────────────
+# ── 데이터 정책(원문 L91~95) ─────────────────────────────────────────────────
 
 def test_생성기는_A51_원본과_바이트_일치():
     sha = hashlib.sha256((ROOT / "data_gen.py").read_bytes()).hexdigest()
@@ -75,11 +75,36 @@ def test_규칙을_다시_적용하면_같은_k():
     assert again["chosen_k"] == len(C.PERSONAS), "페르소나 정의 수와 선택 k 가 다르다"
 
 
-def test_단일변수_분할도_원문_실루엣_최댓값을_선택한다():
+def _row(k, sil, single=0.3, stab=0.95):
+    return {"k": k, "silhouette": sil, "single_feature_ari_max": single, "single_feature": "x", "stability_ari_min": stab}
+
+
+def test_K규칙_실루엣이_최우선이다():
+    """S1: 실루엣 상위 후보 밖의 K 는 엘보와 맞아도 고르지 않는다."""
     from src.cluster import choose_k
-    rows = [{"k": 2, "single_feature_ari_max": 1.0, "single_feature": "x", "stability_ari_min": 1.0, "silhouette": .2},
-            {"k": 3, "single_feature_ari_max": .4, "single_feature": "x", "stability_ari_min": .9, "silhouette": .1}]
-    assert choose_k({"rows": rows, "knee": 3})["chosen_k"] == 2
+    rows = [_row(2, .30), _row(3, .25), _row(4, .10)]
+    assert choose_k({"rows": rows, "knee": 4})["chosen_k"] in (2, 3)
+
+
+def test_K규칙_실루엣_1위가_단일변수_분할이면_해석가능성으로_뺀다():
+    """S3: 실루엣 1위라도 피처 1개 구간 나누기와 같으면(ARI≥0.95) 페르소나가 아니다 → 상위 후보 중 다음."""
+    from src.cluster import choose_k
+    rows = [_row(2, .20, single=1.0), _row(3, .12), _row(4, .15)]
+    ch = choose_k({"rows": rows, "knee": 4})
+    assert ch["chosen_k"] == 4 and ch["rule_tier"] == "S1+S2+S3"
+
+
+def test_K규칙_모든_조건이_같으면_실루엣_1위():
+    from src.cluster import choose_k
+    rows = [_row(2, .20), _row(3, .15), _row(4, .10)]
+    assert choose_k({"rows": rows, "knee": 2})["chosen_k"] == 2
+
+
+def test_K규칙_후보가_모두_탈락하면_실루엣_최댓값으로_되돌아간다():
+    from src.cluster import choose_k
+    rows = [_row(2, .20, single=1.0), _row(3, .15, stab=.3), _row(4, .10)]
+    ch = choose_k({"rows": rows, "knee": 4})
+    assert ch["chosen_k"] == 2 and ch["rule_tier"].startswith("S1 only")
 
 
 def test_실루엣_1위를_버린_이유가_수치로_남아있다():
@@ -87,7 +112,10 @@ def test_실루엣_1위를_버린_이유가_수치로_남아있다():
     ch = ks["choice"]
     if ch["chosen_k"] != ch["silhouette_best_k"]:
         tr = next(t for t in ch["trace"] if t["k"] == ch["silhouette_best_k"])
-        assert tr["통과"] is False and any(s.startswith(("R1", "R2")) for s in tr["사유"])
+        assert tr["통과"] is False and (tr["S2"] is False or tr["S3"] is False)
+        assert any(s.startswith(("S2", "S3")) for s in tr["사유"])
+    chosen = next(t for t in ch["trace"] if t["k"] == ch["chosen_k"])
+    assert chosen["S1"], "선택 K 는 실루엣 상위 후보 안에 있어야 한다(실루엣 우선)"
 
 
 # ── 페르소나 이름이 주장하는 것 ──────────────────────────────────────────────
@@ -102,7 +130,7 @@ def test_페르소나_이름의_주장이_z프로파일과_맞다():
 
 
 def test_차이가_작은_변수는_이름에_쓰지_않는다():
-    """소득은 모든 군집에서 |z|<0.3 → '고소득/저소득' 같은 이름은 데이터가 지지하지 않는다."""
+    """|z|<0.5 인 변수(예: C1 의 소득 z≈−0.46)는 이름에 쓰지 않는다 — 데이터가 지지하지 않는 '고소득/저소득' 방지."""
     zp = rj("clusters.json")["zprofile"]
     words = {"annual_income": ("income", "소득"), "spending_score": ("spend", "소비"), "credit_card_count": ("card", "카드")}
     for c, p in C.PERSONAS.items():
@@ -117,7 +145,7 @@ def test_군집_번호는_사후_연체율_오름차순():
     assert r == sorted(r)
 
 
-# ── 모델 출처(원문 L50) ─────────────────────────────────────────────────────
+# ── 모델 출처(원문 L48) ─────────────────────────────────────────────────────
 
 def test_모델은_A51_채택모델과_float_완전일치():
     m = rj("model.json")

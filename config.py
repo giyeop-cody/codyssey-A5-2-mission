@@ -14,7 +14,7 @@ FEATURES = [
     "credit_card_count",
     "overdue_count_6m",
 ]
-TARGETS = ["credit_score", "is_overdue"]   # 원문 L94: 군집화 입력에서 제외
+TARGETS = ["credit_score", "is_overdue"]   # 원문 L92: 군집화 입력에서 제외
 TARGET_CLF = "is_overdue"
 
 FEATURE_KO = {
@@ -35,9 +35,17 @@ SIL_BOOT = 20                    # 실루엣 부트스트랩 반복(표본 3,000
 SIL_BOOT_N = 3000
 SIL_SAMPLE_SCALING = 4000         # 스케일링 비교표(무스케일 거리 계산이 무거워 표본)
 
-# 과거 추가 규칙의 진단 임계값. 원문 실루엣 우선 정책에 따라 후보 제외에는 쓰지 않는다.
-RULE_SINGLE_FEATURE_ARI = 0.95   # R1: 이 이상이면 '단일 변수 규칙'과 같은 분할 → 후보 제외
-RULE_STABILITY_MIN_ARI = 0.80    # R2: 시드 10개 최적해 대비 ARI 최저값 하한
+# K 결정 규칙(원문 4-2 'K 결정 가이드'를 그대로 3단계로 옮김 — cluster.choose_k)
+#   ① Silhouette 우선: 실루엣 상위 K_SHORTLIST 개만 후보로 남긴다.
+#   ② Elbow 보조: 엘보 knee 와 ±ELBOW_TOLERANCE 이내인 후보를 우선한다.
+#   ③ 페르소나 해석 가능성: 피처 1개의 구간 나누기와 사실상 같은 분할(ARI ≥ RULE_SINGLE_FEATURE_ARI)은
+#      군집이 새 정보를 주지 않는 'if 문 하나'이므로 페르소나로 쓰지 않는다. 시드에 따라 바뀌는 분할
+#      (최저 ARI < RULE_STABILITY_MIN_ARI)도 페르소나로 고정할 수 없으므로 뺀다.
+#   ①~③ 을 모두 만족하는 후보가 없으면 ③만 만족하는 실루엣 최상위, 그것도 없으면 실루엣 최댓값으로 되돌아간다.
+K_SHORTLIST = 2
+ELBOW_TOLERANCE = 1
+RULE_SINGLE_FEATURE_ARI = 0.95   # ③-a 단일 변수 분할과 이 이상 일치하면 해석 가능성 탈락
+RULE_STABILITY_MIN_ARI = 0.80    # ③-b 시드 10개 최적해 대비 ARI 최저값 하한
 
 # ── 분류 모델: A5-1(= 원문 'Mission 23') 채택 모델을 그대로 재현 ─────────────
 TEST_SIZE = 0.2
@@ -66,8 +74,8 @@ A51_REF = {
 GEN_NOISE_SD = 30.0      # credit_score 잡음 N(0, 30)
 GEN_KEEP_BELOW = 0.8     # 문턱 아래 고객 중 y=1 로 남는 비율(rand > 0.2)
 
-# ── 판정 정의(원문 L65~67) ──────────────────────────────────────────────────
-REJECT_THRESHOLD = 0.5   # 원문 L66 '확률이5 이상' — 깨진 숫자, 0.5 로 해석(studylog 08 A1)
+# ── 판정 정의(원문 L63~65) ──────────────────────────────────────────────────
+REJECT_THRESHOLD = 0.5   # 원문 L64 '확률이5 이상' — 깨진 숫자, 0.5 로 해석(studylog 08 A1)
 APPROVE_MAX_P = 0.05     # 승인 사례 = '정상 확률이 높은' 고객: p(연체) ≤ 0.05 (정상확률 ≥95%)
 
 # ── Dependence plot 변수 ────────────────────────────────────────────────────
@@ -76,12 +84,18 @@ BUSINESS_FEATURE = "debt_ratio"  # DSR(총부채원리금상환비율) 규제와
 
 # ── 페르소나 이름(사람이 붙인다) + 그 이름이 주장하는 것 ─────────────────────
 # 이름은 군집 통계를 **본 뒤에** 붙였다. 대신 각 이름의 주장(claims)을 clusters.json 의 z-프로파일로
-# tests/test_personas.py 가 검사한다 → 데이터가 바뀌어 주장이 깨지면 테스트가 붉어진다.
-# 규칙: |z| ≥ 0.5 인 차이만 이름에 쓴다. annual_income 은 모든 군집에서 |z| < 0.3 → 이름에 쓰지 않는다.
+# tests/test_mission.py 가 검사한다 → 데이터가 바뀌어 주장이 깨지면 테스트가 붉어진다.
+# 규칙: |z| ≥ 0.5 인 차이만 이름에 쓴다(예: C1 의 소득 z≈−0.46 은 이름에 쓰지 않는다).
 # 군집 번호는 cluster.relabel_by_risk(사후 실제 연체율 오름차순)로 고정된다.
 PERSONAS = {
-    0: {"en": "No recent delinquency", "ko": "최근 연체 없음", "claims": [("overdue_count_6m", "<", -0.5)]},
-    1: {"en": "Recent delinquency", "ko": "최근 연체 경험", "claims": [("overdue_count_6m", ">", 0.5)]},
+    0: {"en": "High-income stable", "ko": "고소득 안정형",
+        "claims": [("annual_income", ">", 0.5)]},
+    1: {"en": "Few cards", "ko": "카드 소수 보유형",
+        "claims": [("credit_card_count", "<", -0.5)]},
+    2: {"en": "Low-income multi-card", "ko": "저소득 다카드형",
+        "claims": [("credit_card_count", ">", 0.5), ("annual_income", "<", -0.5)]},
+    3: {"en": "Repeat delinquency", "ko": "다회 연체 위험형",
+        "claims": [("overdue_count_6m", ">", 0.5)]},
 }
 
 PERSONA_MIN_ABS_Z = 0.5

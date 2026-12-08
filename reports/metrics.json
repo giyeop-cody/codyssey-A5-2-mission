@@ -1,5 +1,5 @@
 {
-  "chosen_k": 2,
+  "chosen_k": 4,
   "silhouette_best_k": 2,
   "silhouette": {
     "2": 0.16893642392912328,
@@ -10,7 +10,7 @@
     "7": 0.12816542318380666,
     "8": 0.12935780150324025
   },
-  "pca_evr_2d": 0.42310949069668685,
+  "pca_evr_2d": 0.4231094906966869,
   "shap_efficiency_max_err": 2.886579864025407e-15,
   "shap_rank": [
     "annual_income",
@@ -22,7 +22,7 @@
   ],
   "test_auc": 0.9417589962121213,
   "a51_match": true,
-  "reject_case_p": 0.5334300077606691,
-  "approve_case_p": 0.014435828715144266,
+  "reject_case_p": 0.620239207233415,
+  "approve_case_p": 0.01746337689696162,
   "grid_reproduced": true
 }

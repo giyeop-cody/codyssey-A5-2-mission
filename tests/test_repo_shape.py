@@ -35,3 +35,28 @@ def test_시드_상수():
             if re.search(r"(?<![\w_])seed\s*=\s*\d", ln) and not re.search(r"default_rng|add_argument", ln):
                 bad.append(f"{f.name}: {ln.strip()[:48]}")
     assert not bad, "시드가 여러 곳에 리터럴로 박혔다: " + "; ".join(bad[:3])
+
+
+def test_원문_실행순서_analysis_clustering_다음_analysis_shap():
+    """원문 7절: 실행 순서 analysis_clustering → analysis_shap → README 정리."""
+    assert (ROOT / "analysis_clustering.py").exists() and (ROOT / "analysis_shap.py").exists()
+    run_all = (ROOT / "scripts" / "run_all.py").read_text(encoding="utf-8")
+    i, j = run_all.find("analysis_clustering.main()"), run_all.find("analysis_shap.main(")
+    assert 0 <= i < j, "run_all 이 analysis_clustering → analysis_shap 순서로 부르지 않는다"
+    shap_src = (ROOT / "analysis_shap.py").read_text(encoding="utf-8")
+    assert "cluster_labels.csv" in shap_src or "CLUSTER_LABELS_CSV" in shap_src, "2단계가 1단계 결과를 이어받지 않는다"
+
+
+def test_원문_허용_라이브러리만_쓴다():
+    """원문 7절: 필수 sklearn·shap, 허용 numpy·pandas·matplotlib·seaborn. XGBoost·LightGBM·SciPy 등 금지(보너스 app.py 의 streamlit 만 예외)."""
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.check_mission import third_party_violations
+    assert third_party_violations() == []
+
+
+def test_requirements_에_shap_sklearn_버전_고정():
+    t = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+    import re
+    assert re.search(r"^shap==\d", t, re.M) and re.search(r"^scikit-learn==\d", t, re.M)
+    assert not re.search(r"^(xgboost|lightgbm|catboost)", t, re.M | re.I)

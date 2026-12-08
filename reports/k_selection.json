@@ -2,8 +2,8 @@
   "rows": [
     {
       "k": 2,
-      "wcss": 20358.80552109802,
-      "wcss_per_n": 2.035880552109802,
+      "wcss": 20358.80552109804,
+      "wcss_per_n": 2.035880552109804,
       "silhouette": 0.16893642392912328,
       "sil_boot_mean": 0.16854088725129063,
       "sil_boot_sd": 0.0019307628317247296,
@@ -18,8 +18,8 @@
     },
     {
       "k": 3,
-      "wcss": 18074.63675882346,
-      "wcss_per_n": 1.8074636758823461,
+      "wcss": 18074.636758823457,
+      "wcss_per_n": 1.8074636758823457,
       "silhouette": 0.13805606251308067,
       "sil_boot_mean": 0.1388640171981222,
       "sil_boot_sd": 0.0022581574132642546,
@@ -35,8 +35,8 @@
     },
     {
       "k": 4,
-      "wcss": 16449.901150764068,
-      "wcss_per_n": 1.6449901150764068,
+      "wcss": 16449.901150764064,
+      "wcss_per_n": 1.6449901150764064,
       "silhouette": 0.14217735836089232,
       "sil_boot_mean": 0.14205753844597208,
       "sil_boot_sd": 0.002230200467246341,
@@ -53,8 +53,8 @@
     },
     {
       "k": 5,
-      "wcss": 15445.560038167081,
-      "wcss_per_n": 1.544556003816708,
+      "wcss": 15445.56003816709,
+      "wcss_per_n": 1.544556003816709,
       "silhouette": 0.13169936105943397,
       "sil_boot_mean": 0.13184113850191242,
       "sil_boot_sd": 0.0016073906281775744,
@@ -72,8 +72,8 @@
     },
     {
       "k": 6,
-      "wcss": 14591.413106168005,
-      "wcss_per_n": 1.4591413106168005,
+      "wcss": 14591.413106167955,
+      "wcss_per_n": 1.4591413106167954,
       "silhouette": 0.12947427815775583,
       "sil_boot_mean": 0.1298953723989564,
       "sil_boot_sd": 0.001991258992437113,
@@ -92,8 +92,8 @@
     },
     {
       "k": 7,
-      "wcss": 13892.806330007348,
-      "wcss_per_n": 1.3892806330007348,
+      "wcss": 13892.806330007319,
+      "wcss_per_n": 1.389280633000732,
       "silhouette": 0.12816542318380666,
       "sil_boot_mean": 0.12754485493499748,
       "sil_boot_sd": 0.0019089648592392273,
@@ -113,8 +113,8 @@
     },
     {
       "k": 8,
-      "wcss": 13307.62959151842,
-      "wcss_per_n": 1.330762959151842,
+      "wcss": 13307.629591518424,
+      "wcss_per_n": 1.3307629591518424,
       "silhouette": 0.12935780150324025,
       "sil_boot_mean": 0.12853151125061066,
       "sil_boot_sd": 0.001732131149683981,
@@ -136,16 +136,16 @@
   ],
   "elbow": {
     "wcss": {
-      "1": 24314.46511590931,
-      "2": 20358.80552109802,
-      "3": 18074.63675882346,
-      "4": 16449.901150764068,
-      "5": 15445.560038167081,
-      "6": 14591.413106168005,
-      "7": 13892.806330007348,
-      "8": 13307.62959151842,
-      "9": 12782.632549623904,
-      "10": 12333.097700621678
+      "1": 24314.4651159093,
+      "2": 20358.80552109804,
+      "3": 18074.636758823457,
+      "4": 16449.901150764064,
+      "5": 15445.56003816709,
+      "6": 14591.413106167955,
+      "7": 13892.806330007319,
+      "8": 13307.629591518424,
+      "9": 12782.632549623891,
+      "10": 12333.09770062168
     },
     "knee_k": 4,
     "kneedle_dist": [
@@ -162,8 +162,12 @@
     ]
   },
   "rules": {
-    "R1_single_feature_ari": 0.95,
-    "R2_stability_min_ari": 0.8,
+    "selection_policy": "원문 K 결정 가이드: S1 실루엣 상위 K_SHORTLIST → S2 엘보 knee ±ELBOW_TOLERANCE → S3 해석 가능성(단일 변수 분할 아님 · 시드 안정)",
+    "scaler": "RobustScaler",
+    "K_SHORTLIST": 2,
+    "ELBOW_TOLERANCE": 1,
+    "S3a_single_feature_ari_lt": 0.95,
+    "S3b_stability_min_ari_ge": 0.8,
     "n_init": 50,
     "seeds": [
       0,
@@ -176,91 +180,138 @@
       7,
       8,
       9
-    ],
-    "selection_policy": "taskmap maximum silhouette; elbow supplementary; ARI diagnostic only",
-    "scaler": "RobustScaler"
+    ]
   },
   "choice": {
-    "chosen_k": 2,
+    "chosen_k": 4,
+    "rule_tier": "S1+S2+S3",
     "silhouette_best_k": 2,
     "silhouette_best": 0.16893642392912328,
-    "chosen_silhouette": 0.16893642392912328,
+    "chosen_silhouette": 0.14217735836089232,
+    "chosen_silhouette_rank": 2,
     "elbow_knee_k": 4,
-    "elbow_knee_within_1_of_chosen": false,
+    "elbow_knee_within_1_of_chosen": true,
     "candidates": [
       2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
+      4
     ],
     "trace": [
       {
         "k": 2,
-        "통과": true,
+        "silhouette_rank": 1,
+        "S1": true,
+        "S2": false,
+        "S3": false,
+        "통과": false,
         "사유": [
-          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
+          "S1 실루엣 1위(0.1689) — 상위 2 이내",
+          "S2 엘보 knee=4 와 차이 2 — 불일치(±1)",
+          "S3a 단일변수(overdue_count_6m) 분할과 ARI 1.000 — 피처 1개 구간 나누기와 같음(페르소나 불가)",
+          "S3b 시드 안정성 최저 ARI 1.000 — 안정"
         ]
       },
       {
         "k": 3,
-        "통과": true,
+        "silhouette_rank": 3,
+        "S1": false,
+        "S2": true,
+        "S3": true,
+        "통과": false,
         "사유": [
-          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
+          "S1 실루엣 3위(0.1381) — 상위 2 밖",
+          "S2 엘보 knee=4 와 차이 1 — 일치(±1)",
+          "S3a 단일변수(overdue_count_6m) 분할과 ARI 0.408 — 새 정보 있음",
+          "S3b 시드 안정성 최저 ARI 0.983 — 안정"
         ]
       },
       {
         "k": 4,
+        "silhouette_rank": 2,
+        "S1": true,
+        "S2": true,
+        "S3": true,
         "통과": true,
         "사유": [
-          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
+          "S1 실루엣 2위(0.1422) — 상위 2 이내",
+          "S2 엘보 knee=4 와 차이 0 — 일치(±1)",
+          "S3a 단일변수(credit_card_count) 분할과 ARI 0.261 — 새 정보 있음",
+          "S3b 시드 안정성 최저 ARI 0.987 — 안정"
         ]
       },
       {
         "k": 5,
-        "통과": true,
+        "silhouette_rank": 4,
+        "S1": false,
+        "S2": true,
+        "S3": true,
+        "통과": false,
         "사유": [
-          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
+          "S1 실루엣 4위(0.1317) — 상위 2 밖",
+          "S2 엘보 knee=4 와 차이 1 — 일치(±1)",
+          "S3a 단일변수(credit_card_count) 분할과 ARI 0.198 — 새 정보 있음",
+          "S3b 시드 안정성 최저 ARI 0.939 — 안정"
         ]
       },
       {
         "k": 6,
-        "통과": true,
+        "silhouette_rank": 5,
+        "S1": false,
+        "S2": false,
+        "S3": false,
+        "통과": false,
         "사유": [
-          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
+          "S1 실루엣 5위(0.1295) — 상위 2 밖",
+          "S2 엘보 knee=4 와 차이 2 — 불일치(±1)",
+          "S3a 단일변수(credit_card_count) 분할과 ARI 0.142 — 새 정보 있음",
+          "S3b 시드 안정성 최저 ARI 0.461 — 불안정"
         ]
       },
       {
         "k": 7,
-        "통과": true,
+        "silhouette_rank": 7,
+        "S1": false,
+        "S2": false,
+        "S3": false,
+        "통과": false,
         "사유": [
-          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
+          "S1 실루엣 7위(0.1282) — 상위 2 밖",
+          "S2 엘보 knee=4 와 차이 3 — 불일치(±1)",
+          "S3a 단일변수(credit_card_count) 분할과 ARI 0.143 — 새 정보 있음",
+          "S3b 시드 안정성 최저 ARI 0.521 — 불안정"
         ]
       },
       {
         "k": 8,
-        "통과": true,
+        "silhouette_rank": 6,
+        "S1": false,
+        "S2": false,
+        "S3": false,
+        "통과": false,
         "사유": [
-          "원문 실루엣 우선; 단일변수 ARI 및 시드 안정성은 진단"
+          "S1 실루엣 6위(0.1294) — 상위 2 밖",
+          "S2 엘보 knee=4 와 차이 4 — 불일치(±1)",
+          "S3a 단일변수(credit_card_count) 분할과 ARI 0.120 — 새 정보 있음",
+          "S3b 시드 안정성 최저 ARI 0.457 — 불안정"
         ]
       }
     ]
   },
-  "k2_equivalent_to": {
+  "silhouette_best_equivalent_to": {
+    "k": 2,
     "feature": "overdue_count_6m",
     "ari": 1.0
   },
   "scaling_compare": {
     "none": {
-      "silhouette_sample": 0.5585065113506641,
+      "silhouette_sample": 0.5291660493320022,
       "sizes": [
-        5262,
-        4738
+        3119,
+        2011,
+        1578,
+        3292
       ],
       "dominant_feature": "annual_income",
-      "dominant_ari": 0.9968022163942973,
+      "dominant_ari": 0.952569920854005,
       "feature_std": {
         "age": 14.342771832529442,
         "annual_income": 1934.3612056155155,
@@ -271,13 +322,15 @@
       }
     },
     "standard": {
-      "silhouette_sample": 0.1365061332947571,
+      "silhouette_sample": 0.12783571992381546,
       "sizes": [
-        3931,
-        6069
+        3349,
+        963,
+        2962,
+        2726
       ],
-      "dominant_feature": "overdue_count_6m",
-      "dominant_ari": 1.0,
+      "dominant_feature": "debt_ratio",
+      "dominant_ari": 0.2456297368227849,
       "feature_std": {
         "age": 1.0,
         "annual_income": 0.9999999999999999,
@@ -288,13 +341,15 @@
       }
     },
     "robust": {
-      "silhouette_sample": 0.16777930439455796,
+      "silhouette_sample": 0.14248229887733427,
       "sizes": [
-        6069,
-        3931
+        2854,
+        2850,
+        3336,
+        960
       ],
-      "dominant_feature": "overdue_count_6m",
-      "dominant_ari": 1.0,
+      "dominant_feature": "credit_card_count",
+      "dominant_ari": 0.2607728740720582,
       "feature_std": {
         "age": 0.5737108733011778,
         "annual_income": 0.7179590630474215,

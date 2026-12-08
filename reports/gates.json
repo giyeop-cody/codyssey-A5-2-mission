@@ -1,8 +1,8 @@
 {
   "G1": {
-    "value": "k=2~8 표 완비 · 실루엣 최대 k=2 (0.1689) — 진단: 단일변수와 일치(overdue_count_6m 단일 분할과 ARI 1.000) · 실루엣 비교 후보 [2, 3, 4, 5, 6, 7, 8] → 선택 k=2 (실루엣 0.1689) · 엘보 knee k=4",
+    "value": "k=2~8 표 완비 · 실루엣 최대 k=2 (0.1689) = overdue_count_6m 단일 분할(ARI 1.000) → 해석 가능성(S3) 탈락 · 실루엣 상위 후보 [2, 4] → 선택 k=4 (실루엣 0.1422, 2위) · 엘보 knee k=4 · 규칙 S1+S2+S3",
     "pass": true,
-    "how": "src/cluster.py sweep/choose_k → reports/k_selection.json · figures/01_k_selection.png"
+    "how": "analysis_clustering.py → src/cluster.py sweep/choose_k → reports/k_selection.json · figures/01_k_selection.png"
   },
   "G2": {
     "value": "PC1 21.3% · PC2 21.1% → 2D 42.3% (축 라벨·제목에 각인, 6성분 EVR 막대 병기)",

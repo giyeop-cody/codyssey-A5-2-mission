@@ -23,7 +23,7 @@ def sha256_file(path: pathlib.Path) -> str:
 def ensure_data() -> pd.DataFrame:
     """data/finance_data.csv 가 없으면 원문 생성기(data_gen.py)를 data/ 에서 실행한다.
 
-    전처리·컬럼 추가는 여기서 하지 않는다(원문 L95~98 데이터 사용 정책). 읽기만 한다.
+    전처리·컬럼 추가는 여기서 하지 않는다(원문 L93~95 데이터 사용 정책). 읽기만 한다.
     """
     from scripts.restore_original_input import restore
     restore()
@@ -76,3 +76,15 @@ def setup_matplotlib():
     plt.rcParams["savefig.dpi"] = 110
     plt.rcParams["svg.hashsalt"] = "a5-2"
     return plt
+
+
+PALETTE = ["#2a9d8f", "#e9c46a", "#f4a261", "#e63946", "#6a4c93", "#457b9d", "#8d99ae", "#bc6c25"]
+CLUSTER_LABELS_CSV = REPORTS / "cluster_labels.csv"
+
+
+def persona_name(c: int) -> str:
+    """그림 범례용 'C0 High-income stable' 표기(config.PERSONAS 단일 출처)."""
+    from config import PERSONAS
+
+    p = PERSONAS.get(int(c))
+    return f"C{c} {p['en']}" if p else f"C{c}"

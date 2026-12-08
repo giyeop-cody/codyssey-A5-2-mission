@@ -11,15 +11,23 @@
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import pandas as pd
-from scipy.stats import norm
 from sklearn.metrics import brier_score_loss, confusion_matrix, roc_auc_score
 
 from config import GEN_KEEP_BELOW, GEN_NOISE_SD, REJECT_THRESHOLD, SEED
 
 CALIB_BINS = ((0, .05), (.05, .2), (.2, .5), (.5, .7), (.7, GEN_KEEP_BELOW + 0.01))
 BOOT = 2000
+
+_ERF = np.vectorize(math.erf, otypes=[float])
+
+
+def norm_cdf(z) -> np.ndarray:
+    """표준정규 누적분포 Φ(z) = (1 + erf(z/√2)) / 2 — 원문 7절 허용 라이브러리(NumPy)와 표준 math 로만 계산(scipy 미사용)."""
+    return 0.5 * (1.0 + _ERF(np.asarray(z, dtype=float) / math.sqrt(2.0)))
 
 
 def mu(X: pd.DataFrame) -> pd.Series:
@@ -32,7 +40,7 @@ def label_threshold(df: pd.DataFrame) -> float:
 
 
 def p_star(X: pd.DataFrame, T: float) -> np.ndarray:
-    return GEN_KEEP_BELOW * norm.cdf((T - 0.5 - np.asarray(mu(X), dtype=float)) / GEN_NOISE_SD)
+    return GEN_KEEP_BELOW * norm_cdf((T - 0.5 - np.asarray(mu(X), dtype=float)) / GEN_NOISE_SD)
 
 
 def analyze(df: pd.DataFrame, Xte: pd.DataFrame, yte: pd.Series, p_rf: np.ndarray) -> dict:
