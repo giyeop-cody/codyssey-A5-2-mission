@@ -1,6 +1,6 @@
-"""A5-2 통과 게이트 테스트 — 자동 생성(hub/tools/gen_mission_repos.py).
+"""A5-2 통과 게이트 테스트.
 
-각 함수의 docstring 이 곧 검수표다. 조건에 적힌 숫자는 학습기록 레포의 실측값이며,
+각 함수의 docstring 이 곧 판정 기준표다. 조건은 학습기록의 실측값이며,
 판정은 **이 레포의 산출물**(reports/*.json, figures/*, *.md)에 대해 내린다.
 """
 import json

@@ -200,7 +200,7 @@ def test_dependence_변수_선택_규칙():
 
 def test_부호_전환점은_관측값_사이에_있다():
     """이산 피처는 '값 a 와 b 사이'(인접 관측값, 평균 SHAP 부호가 실제로 바뀜),
-    연속 피처는 인접 두 구간의 경계 근처(두 구간 중심 사이)여야 한다 (studylog 09 T6)."""
+    연속 피처는 인접 두 구간의 경계 근처(두 구간 중심 사이)여야 한다."""
     for f, d in rj("xai.json")["dependence"].items():
         tab = d["table"]
         for fl in d["sign_flips"]:

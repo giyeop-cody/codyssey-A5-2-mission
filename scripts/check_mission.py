@@ -1,6 +1,6 @@
 """원문 조항별 자가채점 — 각 항목에 원문 줄번호(taskmap A5-2/a5-2-description.md L#, 2026-12-08 갱신본 기준)를 붙인다.
 
-판정은 산출물(reports·figures·README·소스)을 직접 읽어서 내린다. 사람이 '했다'고 적은 것은 증거가 아니다.
+판정은 산출물(reports·figures·README·소스)을 직접 읽어서 내린다. 문서에 적힌 진술은 증거로 쓰지 않는다.
 미달이 하나라도 있으면 exit 1.
 
     python scripts/check_mission.py

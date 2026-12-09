@@ -34,7 +34,7 @@ def fit_scaler(X: pd.DataFrame) -> RobustScaler:
 
 
 def kmeans_1d(x: np.ndarray, k: int) -> np.ndarray:
-    """피처 1개로 만든 k-분할(R1 비교 기준). overdue_count_6m 은 값이 5종뿐이라 k≥6 이면
+    """피처 1개로 만든 k-분할(S3-a 비교 기준). overdue_count_6m 은 값이 5종뿐이라 k≥6 이면
     sklearn 이 ConvergenceWarning(군집 수 < k)을 낸다 — 예상된 상황이고 ARI 는 그대로 유효하므로 이 호출에서만 숨긴다.
     """
     with warnings.catch_warnings():
@@ -79,7 +79,7 @@ def sweep(Xs: np.ndarray) -> dict:
         fits = [kmeans(Xs, k, seed=s) for s in STABILITY_SEEDS]
         best = min(fits, key=lambda m: m.inertia_).labels_
         aris = [adjusted_rand_score(best, m.labels_) for m in fits]
-        # R1 단일변수: 각 피처 하나만으로 1D K-Means 한 분할과의 ARI 최대값
+        # S3-a 단일변수: 각 피처 하나만으로 1D K-Means 한 분할과의 ARI 최대값
         single = {}
         for j, f in enumerate(FEATURES):
             l1 = kmeans_1d(Xs[:, [j]], k)
@@ -219,8 +219,8 @@ def relabel_by_risk(labels: np.ndarray, df: pd.DataFrame) -> np.ndarray:
 def compare_algorithms(Xs: np.ndarray, k: int, km_labels: np.ndarray, overdue: np.ndarray | None = None) -> dict:
     """보너스 2: DBSCAN·Agglomerative(ward) vs K-Means.
 
-    DBSCAN eps 는 k-거리 그래프(min_samples 번째 이웃 거리)의 분위로 정한다 — 기존 probe 의
-    '앞 3피처 노름 5% 분위'는 6차원 거리와 무관해서 폐기(studylog 08 X7).
+    DBSCAN eps 는 k-거리 그래프(min_samples 번째 이웃 거리)의 분위로 정한다 — 6차원 거리와
+    무관한 '앞 3피처 노름 5% 분위' 방식은 쓰지 않는다.
     """
     from sklearn.cluster import DBSCAN, AgglomerativeClustering
     from sklearn.neighbors import NearestNeighbors

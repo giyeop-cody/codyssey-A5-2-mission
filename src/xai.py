@@ -4,7 +4,7 @@
 - 입력은 Pipeline 의 전처리(대치→표준화)를 거친 값이지만, 표준화는 피처별 단조 1:1 변환이라
   기여(φ)는 원본 피처에 그대로 귀속된다 → 그림·표의 피처 값은 **원본 단위**로 표시한다.
 - 출력 공간 = RF predict_proba 의 클래스 1(연체) 확률. φ 단위 = 확률(×100 하면 %p).
-- 이진분류라 shap_values 가 (n, f, 2) — 클래스 축을 반드시 [:, :, 1] 로 고른다(studylog 01 §4).
+- 이진분류라 shap_values 가 (n, f, 2) — 클래스 축을 반드시 [:, :, 1] 로 고른다.
 """
 from __future__ import annotations
 
@@ -116,7 +116,7 @@ def dependence_facts(feature: str, sv1, X: pd.DataFrame, bins: int = 10) -> dict
         table = [{"lo": float(edges[k]), "hi": float(edges[k + 1]), "n": int((b == k).sum()),
                   "mean_shap": float(s[b == k].mean())} for k in range(len(edges) - 1)]
     # 부호 전환: 구간표의 평균 φ 가 부호를 바꾸는 곳.
-    # (1차 구현은 정렬 후 이동평균의 0 교차였는데, 이산 변수에서 '0 에서 바뀐다'로 잘못 보고 → studylog 09 T6)
+    # (1차 구현은 정렬 후 이동평균의 0 교차였는데, 이산 변수에서 '0 에서 바뀐다'로 잘못 보고 → 값별 표로 교체)
     flips = []
     for a, b in zip(table[:-1], table[1:]):
         if np.sign(a["mean_shap"]) != np.sign(b["mean_shap"]):
@@ -203,7 +203,7 @@ def plot_dependence(feature, partner, sv1, X, facts, path):
 
     from config import SEED
     # shap 0.52 dependence_legacy 는 점 순서를 전역 np.random.shuffle 로 섞는다 → 실행마다 PNG 가 달라졌다
-    # (studylog 09 T8). 전역 시드를 그림 직전에 고정해 바이트 재현을 회복한다.
+    # shap 이 그리기 직전 전역 RNG 로 점 순서를 섞으므로, 시드를 고정해 바이트 재현을 회복한다.
     np.random.seed(SEED)
     shap.dependence_plot(feature, sv1, X, feature_names=list(FEATURES), interaction_index=partner,
                          show=False, alpha=0.6, dot_size=10)
