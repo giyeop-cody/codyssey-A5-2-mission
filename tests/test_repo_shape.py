@@ -12,9 +12,23 @@ def test_READM_존재하고_실행법포함():
     assert "실행" in t, "README에 실행 방법이 있어야 한다"
 
 
-def test_학습맵_존재():
-    p = ROOT / "docs" / "learning-map.md"
-    assert p.exists() and "게이트" in p.read_text(encoding="utf-8")
+def test_상세문서가_README_에서_모두_연결된다():
+    """docs/README.md 목차의 링크가 실제 파일로 존재하고, README 가 docs/ 를 가리킨다."""
+    import re
+    idx = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"\]\((\d{2}-[^)]+\.md)\)", idx)
+    assert len(links) >= 9, "docs/README.md 목차가 9편 미만이다"
+    for name in links:
+        assert (ROOT / "docs" / name).exists(), f"docs/{name} 없음"
+    assert "docs/01-" in (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def test_발표자료가_18장이고_그림이_존재한다():
+    import re
+    t = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert t.count('<section class="slide') == 18
+    for src in set(re.findall(r'<img src="([^"]+)"', t)):
+        assert (ROOT / src).exists(), f"발표 자료 그림 없음: {src}"
 
 
 def test_데이터를_커밋하지_않는다():
