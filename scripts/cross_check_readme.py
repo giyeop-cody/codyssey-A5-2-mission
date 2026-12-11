@@ -69,7 +69,6 @@ def main() -> int:
         pool |= forms(v)
 
     t = (ROOT / "README.md").read_text(encoding="utf-8")
-    t = re.sub(r"<!-- codyssey-links:start -->.*?<!-- codyssey-links:end -->", "", t, flags=re.S)
     t = re.sub(r"```.*?```", "", t, flags=re.S)
     t = re.sub(r"\(figures/[^)]*\)|\(reports/[^)]*\)|`[^`]*\.(png|html|json|csv|py)`", "", t)
     t = re.sub(r"csv \d+ 행|csv \d+행", "", t)

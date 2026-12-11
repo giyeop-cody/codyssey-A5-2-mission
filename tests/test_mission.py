@@ -32,7 +32,7 @@ def test_생성기는_A51_원본과_바이트_일치():
     assert sha == C.A51_REF["data_gen_sha256"]
 
 
-@pytest.mark.skipif(not os.environ.get("TASKMAP_DIR"), reason="TASKMAP_DIR(비공개 taskmap 클론 경로) 미지정")
+@pytest.mark.skipif(not os.environ.get("TASKMAP_DIR"), reason="TASKMAP_DIR(미션 원문 정의서 경로) 미지정")
 def test_생성기는_원문_코드블록과_바이트_일치():
     """원문 md 에서 코드블록을 '직접' 꺼내 비교 — 내 복사본을 믿지 않는다."""
     md = pathlib.Path(os.environ["TASKMAP_DIR"], "A5-2", "a5-2-description.md").read_text(encoding="utf-8")
