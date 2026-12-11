@@ -1,7 +1,7 @@
 {
   "mission": "A5-2",
   "source": {
-    "taskmap_commit": "e032f3468fab2ee1922e7219f8864a3f8c5c1150",
+    "mission_definition_commit": "e032f3468fab2ee1922e7219f8864a3f8c5c1150",
     "evalmap_commit": "f1bafa175c06d0f1e7bc34ba3de99db3d5cf18f6",
     "task_sha256": "ff047b7938d0f1b3ad8b0e52cba3813899219720297b57a00b5697ca7355469c",
     "evaluation_sha256": "4dc19ccf313a5e87a7910ba65ec88b51b26240d5c87c6482cc009224b82ad439"
@@ -26,7 +26,7 @@
       "    return fn(self, *args, **kwargs)",
       "",
       "tests/test_mission.py: 16 warnings",
-      "  C:\\Users\\rlduq\\Downloads\\Codyssey\\.venv-verification\\Lib\\site-packages\\matplotlib\\_mathtext.py:2178: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'",
+      "  <검증용 venv>\\Lib\\site-packages\\matplotlib\\_mathtext.py:2178: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'",
       "    ParserElement.resetCache()",
       "",
       "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",

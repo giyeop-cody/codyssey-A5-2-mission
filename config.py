@@ -52,7 +52,7 @@ TEST_SIZE = 0.2
 RF_PARAMS = {"n_estimators": 200, "max_depth": 6, "min_samples_leaf": 5}  # A5-1 GridSearch(프로토콜 B) best
 RF_PARAM_GRID = {"n_estimators": [100, 200], "max_depth": [None, 6, 12], "min_samples_leaf": [1, 5]}
 
-# A5-1 이 reports 에 남긴 값(codyssey-A5-1-mission@1fe556e reports/ensemble.json, data_facts.json).
+# A5-1(Mission 23) 이 reports 에 남긴 값(commit 1fe556e, reports/ensemble.json · data_facts.json).
 # 재현 검사는 '같은 숫자'가 아니라 **float 완전 일치**로 한다.
 A51_REF = {
     "commit": "1fe556e",

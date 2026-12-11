@@ -34,7 +34,7 @@
     ],
     "csv_sha256": "4ddf83dd154ee23bb2374a2bbc1aa56d537ef7ad5114c2f162078756542fe1a2",
     "exploratory_policy_revision": true,
-    "reason": "restore taskmap silhouette maximum priority; RobustScaler permitted preprocessing; do not call this an unchanged preregistered protocol",
+    "reason": "restore silhouette maximum priority; RobustScaler permitted preprocessing; do not call this an unchanged preregistered protocol",
     "sample_size": 3000,
     "seed": 42,
     "full_selection": "reports/k_selection.json contains full 10000-row silhouette for k=2..8, 10 seed stability fits and 20 bootstrap samples per K",
