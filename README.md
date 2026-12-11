@@ -12,7 +12,7 @@
 [![Docs](https://img.shields.io/badge/docs-9개-58a6ff)](docs/)
 [![제출 상태](https://img.shields.io/badge/제출%20상태-요구%2043%2F43%20충족-3fb950)](docs/09-제출-점검.md#2-요구사항-대응표)
 
-[**발표 자료**](index.html) · [**문서**](docs/) · [**SHAP 해석**](docs/04-SHAP-해석.md) · [**재현**](docs/07-보너스와-재현.md)
+[**발표 자료**](https://giyeop-cody.github.io/codyssey-A5-2-mission/) · [**문서**](docs/) · [**SHAP 해석**](docs/04-SHAP-해석.md) · [**재현**](docs/07-보너스와-재현.md)
 
 </div>
 
@@ -508,10 +508,10 @@ streamlit run app.py                     # 보너스 1: 대시보드
 python3 -m http.server 8000   # → http://localhost:8000
 ```
 
-또는 `index.html` 직접 열기.
+또는 배포 주소 [giyeop-cody.github.io/codyssey-A5-2-mission](https://giyeop-cody.github.io/codyssey-A5-2-mission/) · `index.html` 직접 열기.
 
-GitHub Pages 로 배포할 때는 저장소 **Settings → Pages → Source** 를 \`Deploy from a branch\` 로 두고
-브랜치 \`main\` · 경로 \`/ (root)\` 를 고릅니다. 이 레포 루트에 \`.nojekyll\` 이 있어 \`figures/\` 경로가 그대로 동작합니다.
+Pages 는 저장소 Settings → Pages → Source `Deploy from a branch` · 브랜치 `main` · 경로 `/ (root)` 로 배포합니다.
+루트의 `.nojekyll` 덕분에 `figures/` 경로가 그대로 동작합니다.
 </details>
 
 <br>
