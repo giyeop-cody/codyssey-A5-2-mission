@@ -509,6 +509,9 @@ python3 -m http.server 8000   # → http://localhost:8000
 ```
 
 또는 `index.html` 직접 열기.
+
+GitHub Pages 로 배포할 때는 저장소 **Settings → Pages → Source** 를 \`Deploy from a branch\` 로 두고
+브랜치 \`main\` · 경로 \`/ (root)\` 를 고릅니다. 이 레포 루트에 \`.nojekyll\` 이 있어 \`figures/\` 경로가 그대로 동작합니다.
 </details>
 
 <br>
